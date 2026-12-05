@@ -89,8 +89,8 @@ h1 { font: 400 44px/1.1 var(--serif); letter-spacing: -.01em; margin: 14px 0 0; 
 .sw.mem { background: var(--bad); color: #fff; font: 700 8px/10px var(--mono); text-align: center; width: 11px; height: 11px; }
 .card-f { padding: 9px 16px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .scroll { overflow-x: auto; }
-.plot { background-color: var(--bg); background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 9px 9px; padding: 14px 16px; }
-svg.chart { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--mono); }
+.plot { overflow-x: auto; background-color: var(--bg); background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 9px 9px; padding: 14px 16px; }
+svg.chart { width: 100%; min-width: 760px; height: auto; display: block; overflow: visible; font-family: var(--mono); }
 svg .gridl { stroke: var(--line); }
 svg .tick { font: 10.5px var(--mono); fill: var(--ink2); }
 svg .rowlab { font: 12px var(--sans); fill: var(--ink); }
