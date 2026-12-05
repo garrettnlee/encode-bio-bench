@@ -46,7 +46,7 @@ code { font: 13px var(--mono); background: var(--tint); padding: 1px 5px; border
   border: 1px solid var(--frame); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 12px var(--bg); }
 .page { max-width: var(--frame-w); margin: var(--nav-h) auto 0; position: relative; }
 @media (max-width: 1272px) { .page { margin-left: 16px; margin-right: 16px; } }
-@media (max-width: 900px) { .nav-in { padding: 0 20px; gap: 16px; } .links a:not(:last-child) { display: none; } }
+@media (max-width: 900px) { .nav-in { padding: 0 20px; gap: 16px; } .links { gap: 16px; min-width: 0; scrollbar-width: none; } }
 
 .col { max-width: 800px; margin: 0 auto; padding: 0 24px; }
 .hero { padding-top: 64px; padding-bottom: 48px; }
@@ -86,11 +86,11 @@ h1 { font: 400 44px/1.1 var(--serif); letter-spacing: -.01em; margin: 14px 0 0; 
 .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 10px; height: 10px; display: inline-block; border-radius: 2px; font-style: normal; }
 .sw.ring { background: none; border: 2px solid var(--ink); }
-.sw.mem { background: var(--bad); color: #fff; font: 700 8px/10px var(--mono); text-align: center; width: 11px; height: 11px; }
+.sw.mem { background: #a5352e; color: #fff; font: 700 8px/10px var(--mono); text-align: center; width: 11px; height: 11px; }
 .card-f { padding: 9px 16px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .scroll { overflow-x: auto; }
 .plot { overflow-x: auto; background-color: var(--bg); background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 9px 9px; padding: 14px 16px; }
-svg.chart { width: 100%; min-width: 760px; height: auto; display: block; overflow: visible; font-family: var(--mono); }
+svg.chart { width: 100%; min-width: 1000px; height: auto; display: block; overflow: visible; font-family: var(--mono); }
 svg .gridl { stroke: var(--line); }
 svg .tick { font: 10.5px var(--mono); fill: var(--ink2); }
 svg .rowlab { font: 12px var(--sans); fill: var(--ink); }
@@ -103,7 +103,7 @@ svg .rand { stroke: var(--ink2); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .inspect { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 .i-left, .i-right { padding: 18px 20px 20px; }
 .i-right { border-left: 1px solid var(--line); background: var(--tint); }
-@media (max-width: 900px) { .inspect { grid-template-columns: 1fr; } .i-right { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 900px) { .inspect { grid-template-columns: minmax(0, 1fr); } .i-right { border-left: 0; border-top: 1px solid var(--line); } }
 .i-q { font: 400 19px/1.4 var(--serif); margin: 8px 0 14px; }
 .note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
 table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 520px; font: 12px var(--mono); }
@@ -111,7 +111,7 @@ table.heat th { font: 10px var(--mono); letter-spacing: .04em; text-transform: u
 table.heat th small { display: block; color: var(--muted); }
 table.heat th:first-child, table.heat td:first-child { text-align: left; }
 table.heat td { padding: 7px 8px; text-align: right; border-radius: 2px; white-space: nowrap; }
-table.heat td small { color: var(--ink2); margin-left: 5px; font-size: 10px; }
+table.heat td small { color: var(--ink); margin-left: 5px; font-size: 10px; }
 table.heat td.cell { font: 500 13px var(--sans); background: none; border: 2px solid transparent; }
 table.heat tr.truth td.cell { border-color: var(--ink); border-radius: 3px; }
 .bar-row { display: grid; grid-template-columns: 72px 1fr 68px; gap: 8px; align-items: center; margin-top: 7px; font: 12px var(--mono); }
@@ -154,7 +154,7 @@ table.lb .best { color: var(--ink); font-weight: 700; }
 .gridwrap .gh small { color: var(--muted); }
 .tiles { display: flex; gap: 3px; }
 .tile { width: 15px; height: 20px; border: 0; padding: 0; border-radius: 2px; cursor: pointer; background: var(--pending); color: #fff; font: 700 9px/20px var(--mono); }
-.tile.y { background: var(--ok); } .tile.n { background: var(--bad); }
+.tile.y { background: var(--ok); } .tile.n { background: var(--bad); } .tile.n:not(:empty) { background: #a5352e; }
 .tile:hover, .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .pair { display: flex; gap: 1px; }
 .pair .tile { width: 12px; }
