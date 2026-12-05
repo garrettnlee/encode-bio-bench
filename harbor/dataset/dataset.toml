@@ -1,0 +1,4 @@
+[dataset]
+name = "encode-bio-bench/main"
+description = "Multi-assay ENCODE epigenomic reasoning and data-vs-memory conflict benchmark"
+version = "0.1.0"

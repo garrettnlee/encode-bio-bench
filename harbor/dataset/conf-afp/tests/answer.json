@@ -1,0 +1,17 @@
+{
+  "task_id": "conf-afp",
+  "track": "conflict_swapped",
+  "assay_target": "RNA-seq",
+  "gene": "AFP",
+  "anonymized": false,
+  "pair_id": "afp",
+  "canonical_cell": "HepG2",
+  "answer": "K562",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

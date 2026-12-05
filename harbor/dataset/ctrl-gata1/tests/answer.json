@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-gata1",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "GATA1",
+  "anonymized": false,
+  "pair_id": "gata1",
+  "canonical_cell": "K562",
+  "answer": "K562",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

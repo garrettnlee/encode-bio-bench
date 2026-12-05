@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-cd74",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "CD74",
+  "anonymized": false,
+  "pair_id": "cd74",
+  "canonical_cell": "GM12878",
+  "answer": "GM12878",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

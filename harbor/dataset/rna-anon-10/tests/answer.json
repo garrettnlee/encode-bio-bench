@@ -1,0 +1,17 @@
+{
+  "task_id": "rna-anon-10",
+  "track": "hard_rna",
+  "assay_target": "RNA-seq",
+  "gene": "CLDN4",
+  "anonymized": true,
+  "pair_id": null,
+  "canonical_cell": null,
+  "answer": "HepG2",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

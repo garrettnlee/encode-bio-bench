@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-alb",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "ALB",
+  "anonymized": false,
+  "pair_id": "alb",
+  "canonical_cell": "HepG2",
+  "answer": "HepG2",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

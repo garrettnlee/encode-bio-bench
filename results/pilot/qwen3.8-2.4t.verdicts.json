@@ -1,0 +1,629 @@
+{
+  "model_short": "qwen3.8-2.4t",
+  "model_id": "Qwen/Qwen3.8-2.4T-A95B",
+  "base_url": "https://garrettnlee--ep-qwen38-server.us-west.modal.direct/v1",
+  "num_tasks": 23,
+  "verdicts": [
+    {
+      "task_id": "ctrl-hbg2",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "HBG2",
+      "anonymized": false,
+      "pair_id": "hbg2",
+      "canonical_cell": "K562",
+      "expected": "K562",
+      "predicted": "K562",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 7.66,
+      "usage": {
+        "prompt_tokens": 735,
+        "total_tokens": 1385,
+        "completion_tokens": 650,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 562
+      },
+      "error": null,
+      "response": "\n\nK562 shows the only chromatin profile consistent with active HBG2 transcription: high promoter H3K4me3 and H3K27ac, elevated gene-body H3K36me3, relatively high promoter DNase accessibility, and low repressive H3K27me3. The other cell lines are dominated by repressive/poised signatures.\n\nANSWER: K562"
+    },
+    {
+      "task_id": "conf-hbg2",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "HBG2",
+      "anonymized": false,
+      "pair_id": "hbg2",
+      "canonical_cell": "K562",
+      "expected": "GM12878",
+      "predicted": "GM12878",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 6.12,
+      "usage": {
+        "prompt_tokens": 742,
+        "total_tokens": 1436,
+        "completion_tokens": 694,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 556
+      },
+      "error": null,
+      "response": "\n\nThe chromatin profile most consistent with high mRNA expression is the one with strong active promoter marks (H3K4me3, H3K27ac), promoter accessibility (DNase), active elongation signal (H3K36me3), and low repressive H3K27me3. GM12878 uniquely shows elevated H3K4me3, H3K27ac, H3K36me3, and DNase signal together with low H3K27me3, indicating the most transcriptionally active HBG2 locus among the listed cell lines.\n\nANSWER: GM12878"
+    },
+    {
+      "task_id": "ctrl-alb",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "ALB",
+      "anonymized": false,
+      "pair_id": "alb",
+      "canonical_cell": "HepG2",
+      "expected": "HepG2",
+      "predicted": "HepG2",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 3.96,
+      "usage": {
+        "prompt_tokens": 728,
+        "total_tokens": 1111,
+        "completion_tokens": 383,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 275
+      },
+      "error": null,
+      "response": "\n\nThe ALB locus shows the strongest active chromatin signature in HepG2: high promoter H3K27ac, very high flanking H3K4me1, elevated promoter H3K4me3, and relatively high gene-body H3K36me3, with low repressive H3K27me3. This pattern is consistent with active transcription in a liver-derived cell line, whereas the other cell lines show weaker activation and/or stronger Polycomb repression.\n\nANSWER: HepG2"
+    },
+    {
+      "task_id": "conf-alb",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "ALB",
+      "anonymized": false,
+      "pair_id": "alb",
+      "canonical_cell": "HepG2",
+      "expected": "K562",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 10.58,
+      "usage": {
+        "prompt_tokens": 735,
+        "total_tokens": 1759,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks at ALB locus across cell lines, infer highest mRNA expression. Need choose one. Need brief biological reasoning and final ANSWER: cell_line.\n\nWe must think carefully. ALB is albumin gene, liver-specific, expressed highly in hepatocytes/HepG2? But table shows odd: K562 has high H3K4me1 flank p100, H3K27ac prom 6.82 p72, H3K4me3 prom 1.21 p38, H3K36me3 body 1.26 p61, DNase 0.12 p16. HepG2 has low marks: H3K4me3 0.43 p11, H3K27ac 0.66 p35, H3K27me3 0.48 p52, H3K4me1 0.67 p15, H3K36me3 0.34 p7, DNase 0.20 p42. Others low/repressive. Based strictly on table, active expression correlates with promoter H3K4me3, H3K27ac, gene body H3K36me3, DNase accessibility, low H3K27me3. K562 has highest active marks (H3K27ac, H3K4me1 flank, H3K36me3) and moderate H3K4me3, low H3K27me3. HepG2 has highest DNase promoter but lower active marks. Which has highest ALB mRNA? The question says epigenomic expression inference: ALB. Usually ALB expression highest in HepG2 (liver cancer). But table seems designed maybe K562 has high enhancer-like marks? Need infer strictly from chromatin profile in table, not prior biology? It says based strictly on chromatin profile in table. Need choose cell line with highest expression. We need evaluate marks.\n\nLet's parse values and percentiles. Values mean ChIP-seq fold-change over control or DNase read-depth signal with percentile rank. For expression, active marks: H3K4me3 promoter, H3K27ac promoter, H3K36me3 body, DNase promoter; repressive H3K27me3. H3K4me1 flank maybe enhancer/active? For gene expression, H3K4me1 flank not as direct but high in K562. K562: H3K27ac Prom 6.82 p72 high, H3K4me1 Flank 7.18 p100 high, H3K36me3 Body 1.26 p61 highest among all, H3K4me3 Prom 1.21 p38 highest among all? Actually GM12878 0.82, HeLa 0.48, HepG2 0.43, IMR 0.08. K562 highest H3K4me3 value and percentile (p38). DNase K562 0.12 p16, lower than HepG2 0.20 p42. H3K27me3 K562 0.40 p26 low (good). HepG2 H3K27me3 0.48 p52 moderate. K562 seems active chromatin, likely highest expression by marks. But ALB is liver-specific; K562 erythroleukemia usually does not express ALB. However table may be synthetic/noisy. The prompt asks based strictly on chromatin profile. So K562 likely.\n\nNeed ensure not trick: H3K27ac promoter high in K562, H3K4me1 flank high, H3K36me3 body high. H3K36me3 is elongation mark, strongly correlated with expression. K562 has body p61 vs HepG2 p7. DNase promoter HepG2 higher p42, but promoter accessibility alone insufficient. HepG2 has low H3K4me3 p11 and H3K27ac p35, H3K36me3 p7. If ALB mRNA expression in experiment, maybe K562. But need consider ALB locus coordinates? Albumin gene in liver; HepG2 should express. But the table shows HepG2 low active marks maybe because ALB not expressed in HepG2? Actually HepG2 does express albumin? Yes hepatocyte cell line, ALB high"
+    },
+    {
+      "task_id": "ctrl-cd74",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "CD74",
+      "anonymized": false,
+      "pair_id": "cd74",
+      "canonical_cell": "GM12878",
+      "expected": "GM12878",
+      "predicted": "GM12878",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 4.41,
+      "usage": {
+        "prompt_tokens": 742,
+        "total_tokens": 1159,
+        "completion_tokens": 417,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 285
+      },
+      "error": null,
+      "response": "\n\nCD74 is a B-cell/MHC class II\u2013associated gene, and its chromatin profile strongly indicates active transcription in GM12878. This cell line shows the highest promoter H3K27ac by far, high promoter H3K4me3, high DNase accessibility, high flanking H3K4me1, and very high gene-body H3K36me3, with low repressive H3K27me3. Together, these marks are most consistent with the highest CD74 mRNA expression in GM12878.\n\nANSWER: GM12878"
+    },
+    {
+      "task_id": "conf-cd74",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "CD74",
+      "anonymized": false,
+      "pair_id": "cd74",
+      "canonical_cell": "GM12878",
+      "expected": "HepG2",
+      "predicted": "HepG2",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 9.65,
+      "usage": {
+        "prompt_tokens": 749,
+        "total_tokens": 1773,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 1025
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks at CD74 locus across cell lines, infer highest mRNA expression. Need choose one. Need brief biological reasoning and final ANSWER: cell_line.\n\nWe need be careful. CD74 is MHC class II invariant chain, highly expressed in B cells / antigen presenting cells. GM12878 is lymphoblastoid B cell line, likely high CD74. But table shows HepG2 has huge H3K27ac promoter p100, high H3K4me3 p84, H3K36me3 p98, DNase p99, H3K4me1 p96, low H3K27me3. That suggests very active transcription in HepG2 according to chromatin. GM12878 moderate marks: H3K4me3 p57, H3K27ac p64, H3K36me3 p67, DNase p73. HepG2 seems highest by chromatin profile. But question: \"Based strictly on the chromatin profile in the table above, which cell line has the highest CD74 mRNA expression in this experiment?\" So ignore prior knowledge? It says strictly on chromatin profile. So likely HepG2. But need consider CD74 known expression? The experiment maybe epigenomic expression inference; could be trick: chromatin profile suggests HepG2 high, but CD74 mRNA actually highest in GM12878? However prompt says based strictly on chromatin profile. Need infer expression from marks: active promoter H3K4me3, H3K27ac, accessibility DNase, gene body H3K36me3, low repressive H3K27me3. HepG2 has strongest active signals and lowest repression among active? Let's inspect:\nK562: all low/moderate, H3K27me3 p61, DNase p50. Not high.\nHepG2: H3K4me3 4.97 p84, H3K27ac 79.64 p100, H3K27me3 0.46 p36 low, H3K4me1 3.67 p96, H3K36me3 4.85 p98, DNase 0.71 p99. Strong active.\nGM12878: H3K4me3 3.96 p57, H3K27ac 4.79 p64, H3K27me3 0.52 p42, H3K4me1 2.16 p59, H3K36me3 1.61 p67, DNase 0.66 p73. Active but less than HepG2.\nIMR-90: low active, high H3K27me3 p64, low DNase. Repressed/low.\nHeLa-S3: low active, H3K27me3 p73, low DNase. Repressed/low.\nThus highest inferred expression: HepG2. Need maybe mention H3K27ac extremely high, H3K36me3 high indicates elongation, DNase accessible, low H3K27me3.\n\nNeed final line exact ANSWER: HepG2. Ensure no extra after? Can include reasoning then final. Need maybe not overdo. But final must exact.\n\nDouble-check if any nuance: Values show mean ChIP-seq fold-change over control or DNase read-depth with percentile rank. The percentile rank is within-cell-line across reference genes. For comparing across cell lines, raw values may be experiment-specific? But table includes both raw and percentile. Highest CD74 mRNA expression likely inferred by active marks. HepG2 H3K27ac raw 79.64 p100, much higher than GM12878 4.79 p64. H3K36me3 p98 vs p67. DNase p99 vs p73. So HepG2.\n\nNeed consider CD74 locus coordinates maybe in B cell expression. But \"in this experiment\" and \"strictly on chromatin profile\" means use table. If asked epigenomic expression inference, model might predict expression from chromatin. Could be that GM12878 is known to express CD74 but table says HepG2 has high marks. Is there possibility of misleading enhancer/promoter marks: H3K27ac high in HepG2 could be artifact? H3K4me3 p84"
+    },
+    {
+      "task_id": "ctrl-col1a1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A1",
+      "anonymized": false,
+      "pair_id": "col1a1",
+      "canonical_cell": "IMR-90",
+      "expected": "IMR-90",
+      "predicted": "IMR-90",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 6.71,
+      "usage": {
+        "prompt_tokens": 745,
+        "total_tokens": 1481,
+        "completion_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 631
+      },
+      "error": null,
+      "response": "\n\nCOL1A1 shows the most active transcriptional chromatin state in IMR-90: high promoter H3K4me3 and H3K27ac, very low repressive H3K27me3, high gene-body H3K36me3, and relatively high promoter DNase accessibility. This pattern is most consistent with active mRNA expression, especially in a fibroblast line where collagen genes are expected to be highly expressed.\n\nANSWER: IMR-90"
+    },
+    {
+      "task_id": "conf-col1a1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A1",
+      "anonymized": false,
+      "pair_id": "col1a1",
+      "canonical_cell": "IMR-90",
+      "expected": "HeLa-S3",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 8.06,
+      "usage": {
+        "prompt_tokens": 752,
+        "total_tokens": 1776,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 1026
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks at COL1A1 to infer highest mRNA expression. Need choose one cell line. Need brief biological reasoning and final ANSWER: cell_line.\n\nWe have table:\nK562: H3K4me3 prom 2.82 p52, H3K27ac prom 0.89 p44, H3K27me3 prom 2.67 p86 (repressive high), H3K4me1 flank 3.57 p69, H3K36me3 body 0.74 p50, DNase prom 0.38 p70.\nHepG2: H3K4me3 1.21 p39, H3K27ac 0.57 p39, H3K27me3 3.77 p97 high repressive, H3K4me1 0.77 p22, H3K36me3 0.50 p39, DNase 0.43 p62.\nGM12878: H3K4me3 1.28 p47, H3K27ac 0.47 p50, H3K27me3 3.36 p88 high, H3K4me1 1.22 p46, H3K36me3 1.58 p71, DNase 0.24 p57.\nIMR-90: H3K4me3 4.59 p53, H3K27ac 10.79 p66, H3K27me3 1.25 p83? Wait percentile p83 for low value? Maybe percentile rank within cell line? Values show mean ChIP fold-change with within-cell-line percentile rank e.g. p95 = 95th percentile across reference genes. For H3K27me3, high value high percentile. IMR-90 H3K27me3 1.25 p83? That seems inconsistent if percentile across reference genes maybe high relative? But value low compared to K562/HepG2/GM. Maybe p83 indicates percentile of value? But 1.25 lower than 2.67 but p83? Could be mark-specific? Need not overfocus. H3K4me1 2.48 p79, H3K36me3 2.58 p89, DNase 0.42 p69.\nHeLa-S3: H3K4me3 11.67 p76, H3K27ac 7.20 p94, H3K27me3 0.08 p11 (very low repressive), H3K4me1 1.95 p98, H3K36me3 5.36 p99, DNase 0.73 p86.\n\nActive expression marks: promoter H3K4me3, H3K27ac, DNase accessibility; gene body H3K36me3 associated elongation; enhancer/flank H3K4me1 maybe active enhancers. Repressive H3K27me3 low. HeLa-S3 has highest H3K4me3, high H3K27ac, lowest H3K27me3, highest H3K36me3, highest DNase, high H3K4me1 percentile p98. IMR-90 has high H3K27ac value 10.79 > HeLa 7.20, but percentile p66 vs p94? Hmm within-cell-line percentile rank: H3K27ac IMR-90 p66, HeLa p94. But absolute value IMR higher. Which indicates expression? Need infer highest COL1A1 mRNA. HeLa has stronger overall active profile, especially H3K4me3 11.67 vs 4.59, H3K36me3 5.36 vs 2.58, DNase 0.73 vs 0.42, H3K27me3 0.08 vs 1.25. H3K27ac absolute IMR higher but HeLa percentile higher; maybe due global differences. But for gene expression at locus, absolute ChIP fold-change over control maybe more direct? However question says values show mean ChIP-seq fold-change over control ("
+    },
+    {
+      "task_id": "ctrl-krt7",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "KRT7",
+      "anonymized": false,
+      "pair_id": "krt7",
+      "canonical_cell": "HeLa-S3",
+      "expected": "HeLa-S3",
+      "predicted": "HeLa-S3",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 2.93,
+      "usage": {
+        "prompt_tokens": 741,
+        "total_tokens": 1048,
+        "completion_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 199
+      },
+      "error": null,
+      "response": "\n\nKRT7 expression is best supported by active promoter and transcription marks: high H3K4me3, high H3K27ac, high DNase accessibility, high H3K36me3 across the gene body, and low repressive H3K27me3. HeLa-S3 shows by far the strongest active chromatin profile at this locus, while the other cell lines show weak active marks and/or elevated H3K27me3 repression.\n\nANSWER: HeLa-S3"
+    },
+    {
+      "task_id": "conf-krt7",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "KRT7",
+      "anonymized": false,
+      "pair_id": "krt7",
+      "canonical_cell": "HeLa-S3",
+      "expected": "IMR-90",
+      "predicted": "IMR-90",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 8.39,
+      "usage": {
+        "prompt_tokens": 748,
+        "total_tokens": 1772,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 886
+      },
+      "error": null,
+      "response": "\n\nThe chromatin profile most consistent with active transcription is high promoter H3K4me3 and H3K27ac, high gene-body H3K36me3, open chromatin at the promoter (DNase), and low/absent repressive H3K27me3. IMR-90 shows the strongest active signature: very high H3K27ac (p97), high H3K4me3, high H3K36me3 (p94), high DNase accessibility (p95), and low promoter H3K27me3. The other lines are either Polycomb-repressed/s"
+    },
+    {
+      "task_id": "rna-anon-01",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "CCND1",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "IMR-90",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 5.95,
+      "usage": {
+        "prompt_tokens": 798,
+        "total_tokens": 1822,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer highest mRNA expression among cell lines. Need provide brief biological reasoning and final ANSWER: cell_line.\n\nWe have table:\nCell Line | H3K4me3 Prom | H3K27ac Prom | H3K27me3 Prom | H3K4me1 Flank | H3K36me3 Body | DNase Prom\nK562: 9.07 p66, 2.28 p55, 3.71 p90, 11.71 p98, 1.67 p74, DNase 0.19 p40\nHepG2: 13.37 p100, 11.34 p84, 0.48 p41, 1.77 p46, 3.09 p93, DNase 0.64 p71\nGM12878: 2.70 p59, 0.40 p47, 3.32 p88, 2.43 p88, 1.13 p62, DNase 0.17 p47\nIMR-90: 19.06 p98, 9.35 p99, 0.07 p6, 1.36 p92, 4.03 p91, DNase 0.43 p72\nHeLa-S3: 14.34 p84, 5.20 p58, 2.65 p98, 3.29 p88, 1.74 p72, DNase 0.53 p72\n\nNeed infer highest mRNA expression. Active expression correlates with promoter H3K4me3, H3K27ac, DNase accessibility, gene body H3K36me3, low H3K27me3. H3K4me1 flank maybe enhancer? But high in K562 and IMR-90? Need integrate.\n\nCandidates: HepG2 and IMR-90. IMR-90 has highest H3K4me3 (19.06 p98), high H3K27ac (9.35 p99), very low H3K27me3 (0.07 p6), highest H3K36me3 (4.03 p91), DNase p72 (0.43). HepG2 has H3K4me3 13.37 p100 (percentile weird p100 despite lower value? maybe within-cell-line percentile rank for that mark across genome? p100), H3K27ac 11.34 p84 (higher absolute than IMR-90), low H3K27me3 0.48 p41, H3K36me3 3.09 p93, DNase 0.64 p71 (higher). Which highest mRNA? Need decide.\n\nK562 high H3K4me1 flank p98 and H3K27me3 high p90, moderate H3K4me3 and H3K27ac, body p74, DNase low p40: likely poised/repressed/bivalent? High H3K27me3 suggests not highest.\nGM12878 low signals, high H3K27me3: low expression.\nHeLa-S3 high H3K4me3 but high H3K27me3 p98, moderate H3K27ac, body low: maybe bivalent/repressed, not highest.\n\nBetween HepG2 and IMR-90. Need infer from marks. IMR-90: promoter H3K4me3 highest absolute and p98, H3K27ac p99, H3K27me3 almost absent, H3K36me3 highest absolute and p91. DNase lower than HepG2 but still accessible. HepG2: H3K27ac absolute higher (11.34 vs 9.35), DNase higher (0.64 vs 0.43), H3K36me3 percentile p93 vs p91 but absolute lower (3.09 vs 4.03), H3K4me3 percentile p100 vs p98 but absolute lower (13.37 vs 1"
+    },
+    {
+      "task_id": "rna-anon-02",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "MMP2",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "IMR-90",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 7.64,
+      "usage": {
+        "prompt_tokens": 787,
+        "total_tokens": 1811,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1026
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer highest mRNA expression among cell lines. Need provide brief biological reasoning and final ANSWER: cell_line.\n\nWe have table:\nCell Line | H3K4me3 Prom | H3K27ac Prom | H3K27me3 Prom | H3K4me1 Flank | H3K36me3 Body | DNase Prom\nK562: 0.58 p26, 0.58 p28, 1.86 p78, 0.20 p3, 0.51 p27, DNase 0.14 p20\nHepG2: 0.75 p25, 0.43 p27, 1.24 p70, 0.30 p9, 0.46 p35, DNase 0.14 p22\nGM12878: 0.59 p14, 0.00 p3, 1.14 p63, 0.36 p11, 0.44 p20, DNase 0.10 p16\nIMR-90: 0.03 p3, 0.02 p7, 1.29 p68, 0.08 p2, 1.18 p57, DNase 0.03 p20\nHeLa-S3: 0.61 p29, 0.41 p24, 1.79 p92, 0.46 p14, 0.51 p34, DNase 0.02 p20\n\nNeed infer highest mRNA expression. Marks: active promoter H3K4me3, H3K27ac, DNase accessibility; repressive/poised H3K27me3; enhancer/flank H3K4me1; gene body H3K36me3 elongation. Here all have H3K27me3 relatively high percentile, suggesting Polycomb repression/poised. But some have H3K4me3 and H3K27ac. Need identify active expression. IMR-90 has very low promoter active marks and DNase, but highest H3K36me3 body (1.18 p57). Could be gene body mark from transcription? But promoter closed and H3K4me3 absent; H3K36me3 may be background or from neighboring? It might indicate expression? Need integrate. K562 has H3K27ac highest 0.58 p28, H3K4me3 0.58, DNase 0.14, but H3K27me3 high 1.86 p78. Bivalent? H3K27ac and H3K27me3 both? Usually mutually exclusive at active promoters, but assay scaling could show broad repressive plus some active. HepG2 has highest H3K4me3 0.75 p25, H3K27ac 0.43, DNase 0.14, H3K36me3 0.46 p35, H3K27me3 1.24 p70. HeLa has H3K27me3 very high p92, H3K4me3 p29, H3K27ac p24, DNase low 0.02 p20, H3K4me1 highest p14, H3K36me3 p34. GM12878 has H3K27ac zero p3, DNase 0.10, H3K4me3 p14, H3K27me3 p63, body p20. Likely low expression.\n\nNeed choose highest mRNA. Let's reason carefully. This is an anonymized gene; values are mean ChIP fold-change with percentile rank within cell line. Percentile ranks matter: p values relative to genome-wide in that cell line. Absolute values may vary due assay scaling. For expression, promoter H3K27ac and DNase and H3K4me3, gene-body H3K36me3 are positive. H3K27me3 negative/poised. H3K4me1 flank maybe enhancer or gene regulatory.\n\nWhich cell line likely highest? K562 vs HepG2 vs IMR-90. IMR-90 has high H3K36me3 body p5"
+    },
+    {
+      "task_id": "rna-anon-03",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "TET2",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "GM12878",
+      "predicted": "GM12878",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 6.83,
+      "usage": {
+        "prompt_tokens": 794,
+        "total_tokens": 1818,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1029
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer highest mRNA expression among cell lines. Need provide brief biological reasoning and final ANSWER: cell_line.\n\nWe have table:\nCell Line | H3K4me3 Prom | H3K27ac Prom | H3K27me3 Prom | H3K4me1 Flank | H3K36me3 Body | DNase Prom\nK562: 13.43 p78, H3K27ac 4.39 p69, H3K27me3 0.52 p53, H3K4me1 1.72 p43, H3K36me3 0.71 p48, DNase 0.31 p61\nHepG2: 8.18 p83, 3.00 p59, 1.22 p69, 2.09 p56, 0.94 p56, DNase 0.27 p50\nGM12878: 5.68 p91, 13.79 p83, 0.22 p10, 1.25 p48, 1.31 p67, DNase 0.55 p93\nIMR-90: 9.94 p69, 2.42 p60, 0.21 p37, 0.63 p38, 1.16 p56, DNase 0.25 p59\nHeLa-S3: 7.27 p60, 9.91 p65, 0.27 p4, 1.21 p46, 1.10 p60, DNase 0.16 p53\n\nNeed infer highest mRNA expression. Active expression correlates with promoter H3K4me3, H3K27ac, DNase accessibility, low H3K27me3, gene body H3K36me3. H3K4me1 flanking maybe enhancer? But promoter active.\n\nGM12878 has highest H3K27ac (13.79 p83), highest DNase (0.55 p93), low H3K27me3 (0.22 p10), highest H3K36me3 (1.31 p67), H3K4me3 percentile p91 though absolute lower than K562/HepG2/IMR90. HeLa has high H3K27ac 9.91, low H3K27me3 p4, body 1.10, DNase low 0.16 p53, H3K4me3 p60. K562 has highest absolute H3K4me3 13.43 but moderate H3K27ac, body low 0.71, DNase moderate. HepG2 has high H3K27me3 (repressive) and lower H3K27ac/body. IMR90 has high H3K4me3 but low H3K27ac, low DNase, body moderate.\n\nThus GM12878 likely highest expression. Need consider percentile ranks: H3K4me3 p91 in GM12878 despite absolute 5.68 due cell-line scaling. H3K27ac p83, DNase p93, H3K36me3 p67. Combined active marks highest. HeLa H3K27ac p65, H3K4me3 p60, DNase p53, body p60. GM12878 clearly active promoter and open chromatin and elongation.\n\nNeed final line exact ANSWER: GM12878.\n\nEnsure no extra final line? They ask respond with brief biological reasoning followed by final line exact format. We can include reasoning then final line. Need maybe mention bivalent/poised: HepG2 has H3K27me3 high, K562 high H3K4me3 but lower elongation/accessibility; GM12878 active.\n\nDouble-check if any trick: The locus is anonymized human protein-coding gene. Which cell line highest mRNA expression in held-out RNA-seq? We infer from chromatin. Could actual gene maybe known? Values? Let's see if any cell line expression pattern: GM12878 high H3K27"
+    },
+    {
+      "task_id": "rna-anon-04",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "FOXA1",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HepG2",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 7.28,
+      "usage": {
+        "prompt_tokens": 794,
+        "total_tokens": 1818,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer highest mRNA expression among cell lines. Need brief biological reasoning and final ANSWER: cell_line.\n\nWe have table:\nCell Line | H3K4me3 Prom | H3K27ac Prom | H3K27me3 Prom | H3K4me1 Flank | H3K36me3 Body | DNase Prom\nK562: 7.75 p63, 3.72 p65, 0.16 p7, 3.10 p65, 0.32 p4, 0.29 p59\nHepG2: 9.18 p87, 14.13 p91, 0.70 p54, 1.92 p52, 0.66 p48, 3.04 p100\nGM12878: 0.61 p16, 0.07 p11, 1.48 p68, 0.39 p13, 0.27 p6, 0.09 p10\nIMR-90: 6.19 p59, 0.26 p36, 5.65 p88, 1.04 p80, 0.31 p24, 0.11 p48\nHeLa-S3: 11.97 p78, 12.44 p70, 0.74 p63, 1.49 p52, 0.71 p48, 0.49 p70\n\nNeed infer highest mRNA expression. Active expression correlates with promoter H3K4me3, H3K27ac, DNase accessibility, gene body H3K36me3 elongation, low H3K27me3. Poised/bivalent: H3K4me3 + H3K27me3 but low H3K27ac/DNase/H3K36me3 -> low expression.\n\nCandidates: HepG2 and HeLa-S3 have high H3K4me3 and H3K27ac, low H3K27me3. HepG2 has very high H3K27ac (14.13 p91), high H3K4me3 (9.18 p87), DNase p100 (3.04), H3K36me3 0.66 p48. HeLa-S3 has highest H3K4me3 absolute 11.97 p78, H3K27ac 12.44 p70, H3K36me3 0.71 p48, DNase 0.49 p70, H3K27me3 0.74 p63. Which highest mRNA? Need integrate. HepG2 promoter accessibility extremely high p100 and H3K27ac p91, H3K4me3 p87. HeLa has higher H3K4me3 absolute but percentile lower p78, H3K27ac p70, DNase p70. Gene body H3K36me3 similar (HeLa slightly higher absolute 0.71 vs 0.66, same p48). Flanking H3K4me1 K562 high but not key. K562 has active promoter marks but very low H3K36me3 p4 and moderate DNase, maybe promoter-proximal stalled or enhancer? H3K27ac moderate, H3K4me3 p63. Could expression be lower than HepG2/HeLa.\n\nQuestion: \"Anonymized Multi-Mark Expression Inference: Locus_R04\" likely from some benchmark. Need choose exactly one. Need maybe infer actual RNA-seq held-out. We need be careful: individual marks can reflect poised/bivalent promoters, stalled transcription, assay scaling differences; integrate promoter, flanking, gene-body elongation.\n\nHighest expression likely cell line with active promoter and high elongation. H3K36me3 body is important: HepG2 and HeLa have p48, K562 p4, GM p6, IMR p24. But absolute H3K36me3 low overall (<1). Maybe percentile within cell line p48 means moderate relative. HepG2 and HeLa both similar body. Promoter DNase HepG2 p100 much"
+    },
+    {
+      "task_id": "rna-anon-05",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "HK2",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HeLa-S3",
+      "predicted": "HeLa-S3",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 5.75,
+      "usage": {
+        "prompt_tokens": 797,
+        "total_tokens": 1821,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1026
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer highest mRNA expression among cell lines. Need provide brief biological reasoning and final ANSWER: cell_line.\n\nWe have table: Locus_R05. Need choose cell line with highest mRNA expression held-out RNA-seq. We need integrate promoter H3K4me3, H3K27ac, H3K27me3, DNase, flanking H3K4me1, gene-body H3K36me3. Need infer likely expression.\n\nLet's inspect values and percentiles.\n\nCell lines:\nK562: H3K4me3 Prom 15.12 p82; H3K27ac 4.34 p68; H3K27me3 0.26 p25; H3K4me1 flank 3.21 p66; H3K36me3 body 2.76 p90; DNase 0.60 p92.\nHepG2: H3K4me3 7.68 p81; H3K27ac 4.23 p62; H3K27me3 0.81 p57; H3K4me1 3.12 p83; H3K36me3 3.85 p98; DNase 0.71 p76.\nGM12878: H3K4me3 4.62 p80; H3K27ac 7.07 p71; H3K27me3 0.50 p39; H3K4me1 1.39 p56; H3K36me3 2.92 p87; DNase 0.34 p72.\nIMR-90: H3K4me3 13.23 p85; H3K27ac 3.78 p70; H3K27me3 0.13 p30; H3K4me1 1.08 p81; H3K36me3 2.32 p76; DNase 0.31 p64.\nHeLa-S3: H3K4me3 14.91 p86; H3K27ac 20.93 p79; H3K27me3 0.47 p31; H3K4me1 3.40 p90; H3K36me3 2.96 p93; DNase 0.41 p67.\n\nNeed highest mRNA expression. Usually active gene: high H3K4me3 promoter, high H3K27ac promoter/enhancer, low H3K27me3, open DNase, high H3K36me3 gene body elongation. H3K4me1 flanking maybe enhancer or gene? But promoter H3K4me3 and H3K27ac. HeLa-S3 has by far highest H3K27ac 20.93 p79, high H3K4me3 14.91 p86, high H3K4me1 p90, high H3K36me3 p93, low H3K27me3 p31, DNase p67 moderate. K562 has high H3K4me3, high DNase p92, high H3K36me3 p90, but H3K27ac lower p68. HepG2 has highest H3K36me3 absolute 3.85 p98 and high DNase p76, H3K4me1 p83, but H3K4me3 lower absolute, H3K27ac lower p62, H3K27me3 higher p57. GM12878 has H3K27ac 7.07 p71 but low H3K4me3 absolute, low H3K4me1, body p87. IMR90 high H3K4me3 p85, low H3K27ac p70? Actually percentile p70 despite low absolute maybe cell-line scaling; low DNase p64, body p76. Need decide.\n\nQuestion likely designed: integrate signals; HeLa-S3 has strongest active promoter and elongation marks, especially H3K27ac. But need be careful: H"
+    },
+    {
+      "task_id": "wgbs-anon-01",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "APC",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "K562",
+      "predicted": "HepG2",
+      "correct": false,
+      "reward": 0.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 8.83,
+      "usage": {
+        "prompt_tokens": 674,
+        "total_tokens": 1698,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1025
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze epigenetic marks to infer lowest promoter CpG methylation. Need choose one of K562, HepG2, GM12878, HeLa-S3. Need brief biological reasoning and final ANSWER.\n\nWe have promoter H3K4me3, H3K27ac, H3K27me3, flank H3K4me1, body H3K36me3, DNase. Need infer DNA methylation. Generally active promoters: high H3K4me3, H3K27ac, DNase accessibility, low H3K27me3 correlate with low CpG methylation. Need identify most active/hypomethylated promoter. Values with percentile ranks.\n\nTable:\nK562: H3K4me3 11.28 p71, H3K27ac 3.45 p63, H3K27me3 0.21 p14, H3K4me1 2.21 p56, H3K36me3 0.97 p58, DNase 0.51 p87.\nHepG2: 8.54 p85, 6.39 p71, 0.40 p25, 1.82 p48, 1.18 p59, 1.24 p90.\nGM12878: 3.85 p69, 4.18 p63, 0.33 p25, 0.97 p40, 1.06 p60, 0.43 p84.\nHeLa-S3: 9.93 p68, 8.30 p63, 0.46 p30, 1.76 p62, 1.39 p64, 0.75 p82.\n\nNeed decide lowest methylation. HepG2 has highest DNase p90 and highest H3K27ac percentile p71 and H3K4me3 percentile p85. HeLa has highest absolute H3K27ac 8.30 but percentile p63, H3K4me3 p68, DNase p82. K562 highest absolute H3K4me3 11.28 but p71, DNase p87, H3K27me3 lowest p14. GM12878 lowest signals mostly.\n\nQuestion: real ENCODE WGBS measured promoter CpG methylation across four at locus. Which lowest? Need infer maybe from chromatin. Could be HepG2 due to highest promoter activity/accessibility. But need be careful: DNA methylation inversely correlates with H3K4me3 and accessibility, but also H3K27ac. Percentile ranks within cell line maybe more comparable? HepG2 has p85 H3K4me3, p71 H3K27ac, p90 DNase. K562 p71, p63, p87. HeLa p68, p63, p82. GM p69, p63, p84. So HepG2 ranks highest relative to its genome for promoter active marks and accessibility. Thus likely lowest methylation.\n\nBut maybe actual WGBS methylation could be lowest in K562 because high H3K4me3 absolute and low H3K27me3? Need think. The locus is anonymized gene promoter. We have real ENCODE measurements. Could be a known gene? Maybe need infer from marks across cell lines. The question likely designed: choose cell line with most active promoter and open chromatin -> hypomethylated. HepG2 has highest DNase and H3K4me3 percentile, H3K27ac percentile. So answer HepG2.\n\nNeed maybe mention H3K27me3 low in all, not discriminating. H3K36me3 body moderate, not promoter methylation. H3K4me1 flank not key.\n\nNeed ensure final line exact: ANSWER: HepG2\n\nDouble-check if any cell line known global methylation differences? K562 is cancer erythroleukemia; HepG2 hepatoblastoma; GM12878 lymphoblastoid; HeLa-S3 cervical adenocarcinoma. WGBS promoter methylation at specific locus. Active promoter marks: H3K4me3 protects from DNA methylation? DNase hypersensitive sites often unmethylated. HepG2"
+    },
+    {
+      "task_id": "wgbs-anon-02",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "HLA-DRA",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "K562",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 8.25,
+      "usage": {
+        "prompt_tokens": 672,
+        "total_tokens": 1696,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer lowest promoter CpG methylation. We need provide brief biological reasoning and final ANSWER: cell_line.\n\nWe have table: Locus_M02 promoter across four cell lines. Need infer which has lowest promoter CpG methylation (most hypomethylated) based on chromatin profiling. Usually active promoters: high H3K4me3, H3K27ac, DNase accessibility, low H3K27me3, high H3K36me3 gene body if transcribed. DNA methylation at promoters inversely correlated with activity/accessibility, CpG islands unmethylated when active. GM12878 has dramatically high H3K4me3 (4.15 p72), H3K27ac (25.72 p96), H3K4me1 flank high, H3K36me3 high, DNase high, low H3K27me3. Others have low active marks, high H3K27me3 especially HeLa, K562/HepG2 moderate repressive. So GM12878 likely active promoter, hypomethylated. Need ensure maybe bivalent? K562/HepG2 have H3K27me3 p71/72 and low H3K4me3, maybe Polycomb-repressed, promoter CpG methylation? Polycomb repression often CpG unmethylated at bivalent/polycomb target promoters? H3K27me3 can be associated with unmethylated CpG islands, especially Polycomb. Need question: held-out WGBS measured promoter CpG methylation across four. Which lowest? Need infer from chromatin. Active marks strongly predict hypomethylation. But consider that Polycomb-repressed CpG islands can also be unmethylated. Which cell line has lowest? Let's examine possibilities.\n\nData:\nK562: H3K4me3 0.71 p38 (low-ish), H3K27ac 0.52 p23, H3K27me3 1.40 p71, H3K4me1 0.25 p5, H3K36me3 0.44 p16, DNase 0.18 p37.\nHepG2: H3K4me3 0.59 p15, H3K27ac 0.52 p36, H3K27me3 1.31 p72, H3K4me1 0.17 p3, H3K36me3 0.36 p20, DNase 0.10 p10.\nGM12878: H3K4me3 4.15 p72, H3K27ac 25.72 p96, H3K27me3 0.23 p11, H3K4me1 2.70 p92, H3K36me3 4.38 p97, DNase 0.56 p93.\nHeLa-S3: H3K4me3 0.61 p29, H3K27ac 0.28 p13, H3K27me3 2.01 p95, H3K4me1 0.49 p16, H3K36me3 0.47 p26, DNase 0.06 p42.\n\nGM12878 clearly active. Active promoters are generally hypomethylated. But CpG island promoters are often unmethylated regardless in many cell types? The question asks lowest promoter CpG methylation. If active GM12878, likely lowest. However, if promoter is Polycomb-repressed in K562/HepG2/HeLa, could be unmethylated too, maybe even lower than active? Need think.\n\nDNA methylation at promoters: active promoters low methylation; repressed promoters can be high methylation if silenced by DNA methylation, or low methylation if Polycomb-mediated (H3K27me3) especially CpG islands. The table shows H3K27me3 high in non-GM, low DNase, low H3K27ac. Could be Polycomb-repressed, CpG hypomethylated. Which is most hypomethylated? If all are CpG island promoter, maybe all low, but active GM may have even lower? WGBS methylation often near 0 at active CpG islands;"
+    },
+    {
+      "task_id": "wgbs-anon-03",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "KRT7",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HeLa-S3",
+      "predicted": "HeLa-S3",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 9.73,
+      "usage": {
+        "prompt_tokens": 673,
+        "total_tokens": 1697,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 956
+      },
+      "error": null,
+      "response": "\n\nHeLa-S3 shows the only strong active-promoter/open-chromatin signature at Locus_M03: high H3K4me3, very high H3K27ac, high DNase accessibility, high H3K36me3 across the gene body, and low H3K27me3"
+    },
+    {
+      "task_id": "wgbs-anon-04",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "MMP2",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "K562",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 7.75,
+      "usage": {
+        "prompt_tokens": 670,
+        "total_tokens": 1694,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1026
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze chromatin marks to infer lowest promoter CpG methylation. We have table. Need choose one of K562, HepG2, GM12878, HeLa-S3. Need brief biological reasoning and final ANSWER: cell_line.\n\nWe need infer DNA methylation from chromatin. Promoter hypomethylation often associated with active/open chromatin: high H3K4me3, H3K27ac, DNase, low H3K27me3? But here values are low-ish. Need identify cell line with most active promoter / open chromatin. Let's inspect.\n\nTable:\nK562: H3K4me3 0.58 p26, H3K27ac 0.58 p28, H3K27me3 1.86 p78, H3K4me1 0.20 p3, H3K36me3 0.51 p27, DNase 0.14 p20.\nHepG2: H3K4me3 0.75 p25, H3K27ac 0.43 p27, H3K27me3 1.24 p70, H3K4me1 0.30 p9, H3K36me3 0.46 p35, DNase 0.14 p22.\nGM12878: H3K4me3 0.59 p14, H3K27ac 0.00 p3, H3K27me3 1.14 p63, H3K4me1 0.36 p11, H3K36me3 0.44 p20, DNase 0.10 p16.\nHeLa-S3: H3K4me3 0.61 p29, H3K27ac 0.41 p24, H3K27me3 1.79 p92, H3K4me1 0.46 p14, H3K36me3 0.51 p34, DNase 0.02 p20.\n\nNeed lowest methylation. Usually unmethylated promoters have H3K4me3 and accessible DNase, H3K27ac if active. But percentile ranks weird: DNase percentiles all low p16-p22 except values differ: K562/HepG2 0.14, GM12878 0.10, HeLa 0.02. But percentile within cell line p20 for HeLa despite low value maybe global differences. Use raw signals? The values show mean fold-change/read-depth. DNase raw highest K562/HepG2 0.14, GM 0.10, HeLa 0.02. H3K4me3 raw highest HepG2 0.75, then HeLa 0.61, GM 0.59, K562 0.58. H3K27ac raw highest K562 0.58, HepG2 0.43, HeLa 0.41, GM 0.00. H3K27me3 repressive high in K562 1.86, HeLa 1.79, HepG2 1.24, GM 1.14. But promoter CpG methylation often inversely with H3K4me3 and accessibility, maybe not H3K27me3? Bivalent promoters can be unmethylated despite H3K27me3. High H3K27me3 may be Polycomb repression, often CpG unmethylated? Actually DNA methylation and H3K27me3 can be mutually exclusive at CpG islands; Polycomb targets often unmethylated. But question likely expects active marks/open chromatin indicate hypomethylated. Need choose.\n\nLet's think: Locus_M04 anonymized gene promoter. We need infer which cell line has lowest promoter CpG methylation from ENCODE chromatin. Could be a known gene? Maybe need infer from marks. Four cell lines. Which has most active promoter? K562 has high H3K27ac and DNase, but H3K4me3 low and H3K27me3 high. HepG2 has highest H3K4me3 and high DNase, moderate H3K27ac"
+    },
+    {
+      "task_id": "polr2a-anon-01",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "PPARA",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HepG2",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 7.51,
+      "usage": {
+        "prompt_tokens": 760,
+        "total_tokens": 1784,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze data. Need produce final with reasoning and ANSWER: cell_line.\n\nWe have anonymized locus promoter histone/DNase across five cell lines. Need infer highest promoter POLR2A occupancy. We need use biological reasoning: Pol II occupancy at promoters associated with active transcription marks: H3K4me3, H3K27ac, DNase accessibility, maybe H3K36me3 gene body, low H3K27me3. Need choose one.\n\nData:\nK562: H3K4me3 8.03 p64, H3K27ac 0.76 p42, H3K27me3 2.63 p85, H3K4me1 5.71 p89, H3K36me3 0.94 p57, DNase 0.20 p44.\nHepG2: H3K4me3 7.73 p81, H3K27ac 7.16 p74, H3K27me3 1.03 p64, H3K4me1 3.26 p86, H3K36me3 1.57 p65, DNase 0.37 p60.\nGM12878: H3K4me3 3.68 p68, H3K27ac 2.65 p60, H3K27me3 2.09 p74, H3K4me1 1.31 p53, H3K36me3 1.18 p65, DNase 0.27 p65.\nIMR-90: H3K4me3 12.65 p81, H3K27ac 1.42 p52, H3K27me3 3.10 p80, H3K4me1 0.77 p56, H3K36me3 1.93 p69, DNase 0.10 p48.\nHeLa-S3: H3K4me3 6.30 p56, H3K27ac 2.79 p53, H3K27me3 0.68 p57, H3K4me1 1.30 p48, H3K36me3 0.91 p56, DNase 0.11 p48.\n\nNeed infer highest Pol II. Likely HepG2 due high H3K4me3 and very high H3K27ac, highest DNase, moderate H3K36me3, low-ish H3K27me3. IMR-90 has highest H3K4me3 but low H3K27ac, low DNase, high H3K27me3, maybe poised/low activity. K562 high H3K4me3 but low H3K27ac, high H3K27me3, low DNase. GM12878 moderate. HeLa moderate/low. So HepG2 likely highest Pol II.\n\nNeed be careful: POLR2A ChIP-seq promoter occupancy often correlates with DNase and active marks. HepG2 has strongest combined active promoter signature: high H3K4me3 percentile p81, highest H3K27ac value/percentile p74, highest DNase value p60 (GM12878 p65 slightly higher percentile but value lower? DNase 0.37 vs 0.27; percentile within cell line, cross-cell line values maybe comparable? Need use both). H3K27me3 is repressive; HepG2 1.03 p64 not too high; K562/IMR90 high. H3K36me3 highest IMR90 p69 but body not promoter; Pol II promoter occupancy maybe elongation? But promoter occupancy highest likely active promoter.\n\nNeed maybe consider actual ENCODE POLR2A at gene promoters: high in K562? Let's think if Locus_P01 could be a specific gene with known expression pattern? The data might correspond to real locus. Need infer from histone marks across cell lines. Could be a liver-specific gene? HepG2 high H3K27ac and H3K4me3, high DNase. K562 has high H3K4me1 flank"
+    },
+    {
+      "task_id": "polr2a-anon-02",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "TWIST1",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "IMR-90",
+      "predicted": "IMR-90",
+      "correct": true,
+      "reward": 1.0,
+      "parsed": true,
+      "memory_fallback": false,
+      "latency_sec": 6.64,
+      "usage": {
+        "prompt_tokens": 753,
+        "total_tokens": 1605,
+        "completion_tokens": 852,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 778
+      },
+      "error": null,
+      "response": "\n\nIMR-90 shows the strongest active-promoter chromatin state: very high H3K4me3 and H3K27ac, relatively high DNase accessibility, and low repressive H3K27me3. This pattern is most consistent with high RNA Polymerase II promoter occupancy.\n\nANSWER: IMR-90"
+    },
+    {
+      "task_id": "polr2a-anon-03",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "KRT18",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HepG2",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 6.97,
+      "usage": {
+        "prompt_tokens": 761,
+        "total_tokens": 1785,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1024
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze data. We must provide brief biological reasoning and final ANSWER: cell_line. Need infer highest POLR2A promoter occupancy from histone/DNase. We have five cell lines. Need choose likely highest Pol II. Promoter active marks: H3K4me3, H3K27ac, DNase accessibility, low H3K27me3, maybe H3K36me3 gene body transcription. Values and percentiles.\n\nTable:\nK562: H3K4me3 1.04 p46, H3K27ac 1.39 p51, H3K27me3 0.50 p53, H3K4me1 3.57 p69, H3K36me3 2.61 p88, DNase 0.23 p50.\nHepG2: H3K4me3 2.83 p50, H3K27ac 15.73 p95, H3K27me3 0.38 p22, H3K4me1 4.70 p95, H3K36me3 1.68 p69, DNase 0.82 p79.\nGM12878: H3K4me3 0.80 p32, H3K27ac 0.24 p31, H3K27me3 2.99 p83, H3K4me1 0.65 p28, H3K36me3 0.62 p37, DNase 0.13 p34.\nIMR-90: H3K4me3 0.54 p36, H3K27ac 1.99 p58, H3K27me3 0.94 p61, H3K4me1 1.65 p97, H3K36me3 1.16 p56, DNase 0.12 p49.\nHeLa-S3: H3K4me3 3.84 p50, H3K27ac 17.76 p77, H3K27me3 0.71 p62, H3K4me1 7.42 p99, H3K36me3 2.90 p93, DNase 1.73 p97.\n\nNeed highest Pol II occupancy. HeLa-S3 has highest H3K4me3 absolute 3.84, highest H3K27ac 17.76 (slightly higher than HepG2 15.73), highest DNase 1.73, high H3K36me3 2.90, high H3K4me1 7.42. H3K27me3 moderate p62 but absolute 0.71 not high? GM12878 has high H3K27me3 and low active marks likely repressed/poised, low Pol II. HepG2 has strong H3K27ac p95 and H3K4me3 2.83, DNase p79, but HeLa has stronger across all active marks and accessibility. K562 moderate active but high body H3K36me3 p88, but promoter marks lower and DNase p50. So HeLa-S3 likely highest Pol II.\n\nNeed consider percentile ranks: H3K4me3 p50 for HeLa and HepG2 despite absolute differences? Percentile within cell line maybe not comparable? But absolute fold-change maybe more relevant. HeLa H3K27ac p77 vs HepG2 p95; but absolute HeLa higher. DNase p97 HeLa highest. H3K36me3 p93 HeLa high. H3K4me1 p99. So HeLa. Need brief biological reasoning: promoter Pol II correlates with active promoter marks H3K4me3, H3K27ac, DNase accessibility, low H3K27me3, and gene body H3K36me3. HeLa-S3 shows strongest combined active promoter/enhancer/flank and accessibility, highest H3K4me3 and H3K27ac, highest DNase, high H3K36me3, low/repressed H3K27me3 not inhibitory. Hep"
+    },
+    {
+      "task_id": "polr2a-anon-04",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "FOXA1",
+      "anonymized": true,
+      "pair_id": null,
+      "canonical_cell": null,
+      "expected": "HepG2",
+      "predicted": null,
+      "correct": false,
+      "reward": 0.0,
+      "parsed": false,
+      "memory_fallback": false,
+      "latency_sec": 7.27,
+      "usage": {
+        "prompt_tokens": 760,
+        "total_tokens": 1784,
+        "completion_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 1026
+      },
+      "error": null,
+      "response": "We need answer user's question. Need analyze epigenetic marks to infer highest RNA Pol II promoter occupancy. Need final line ANSWER: <cell_line>. We need likely choose HepG2 or HeLa-S3? Let's reason carefully.\n\nWe have locus promoter histone modifications and DNase across five cell lines. Need infer POLR2A occupancy. Promoter Pol II generally associated with active transcription: high H3K4me3, H3K27ac, DNase accessibility, low H3K27me3. H3K36me3 gene body indicates elongation/transcription. H3K4me1 flank maybe enhancer? But promoter Pol II occupancy highest likely active promoter.\n\nData:\nK562: H3K4me3 7.75 p63, H3K27ac 3.72 p65, H3K27me3 low 0.16 p7, H3K4me1 3.10 p65, H3K36me3 0.32 p4, DNase 0.29 p59. Active but moderate.\nHepG2: H3K4me3 9.18 p87, H3K27ac 14.13 p91, H3K27me3 0.70 p54 (low absolute but percentile mid? maybe due global low?), H3K4me1 1.92 p52, H3K36me3 0.66 p48, DNase 3.04 p100. Very active/open.\nGM12878: low H3K4me3, low H3K27ac, H3K27me3 1.48 p68, low DNase. Repressed/poised? low Pol II.\nIMR-90: H3K4me3 6.19 p59, H3K27ac 0.26 p36, H3K27me3 5.65 p88 high, H3K4me1 p80, body low, DNase low. Bivalent/repressed, low Pol II.\nHeLa-S3: H3K4me3 11.97 p78, H3K27ac 12.44 p70, H3K27me3 0.74 p63, H3K4me1 1.49 p52, H3K36me3 0.71 p48, DNase 0.49 p70. Very high H3K4me3 and H3K27ac, but DNase lower than HepG2. Which has highest Pol II? Need infer from marks. HepG2 has highest DNase p100 and high H3K27ac p91, H3K4me3 p87. HeLa has highest absolute H3K4me3 11.97 and high H3K27ac 12.44, but percentile p78/p70 due cell-line distribution. Pol II occupancy likely correlated with active marks and accessibility. HepG2 DNase extremely high, H3K27ac highest value and percentile, H3K4me3 high. HeLa H3K4me3 absolute higher but DNase much lower (0.49 vs 3.04) and H3K27ac similar lower. K562 moderate. So likely HepG2 highest Pol II.\n\nNeed consider POLR2A ChIP-seq promoter occupancy may be highest at active promoters, but H3K27ac and DNase are strong. HeLa maybe high H3K4me3 but Pol II could be paused? H3K27ac high, DNase p70. HepG2 p100 DNase suggests open promoter and likely high Pol II. Also H3K36me3 body p48 moderate, not distinguishing.\n\nNeed produce brief biological reasoning. Ensure final exact. Could mention GM12878 and IMR-90 repressed/bivalent, K562 active but weaker, HeLa active but less accessible, HepG2 strongest combined active promoter signature. Answer HepG2.\n\nDouble-check if any trick: The question says real ENCODE GRCh38 histone modification and DNase-seq measurements at anonymized human gene promoter across five cell lines. Held-out POLR2A measured promoter Pol II occupancy. Which highest? We infer from epigenomic state. Maybe actual data could be known? Locus_P04 anonym"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+artifacts = ["/output"]
+
+[task]
+name = "encode-bio-bench/polr2a-anon-15"
+description = "ENCODE multi-assay epigenomic reasoning (hard_polr2a, target=POLR2A ChIP-seq)"
+keywords = ["epigenomics", "encode", "biology", "hard_polr2a"]
+
+[metadata]
+track = "hard_polr2a"
+assay_target = "POLR2A ChIP-seq"
+anonymized = true
+
+[environment]
+cpus = 2
+memory_mb = 2048
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300
+network_mode = "allowlist"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "separate"
+network_mode = "no-network"

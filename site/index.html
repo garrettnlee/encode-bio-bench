@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENCODE-Bio-Bench — Multi-Assay Epigenomic Reasoning Benchmark</title>
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">GRCh38 · ENCODE Multi-Assay · Deterministic Harbor/Valkyrie Evals</div>
+      <h1>ENCODE-Bio-Bench</h1>
+      <p class="subtitle">
+        Can frontier LLMs interpret real multi-mark epigenomic profiles to infer held-out
+        <strong>RNA-seq</strong>, <strong>WGBS DNA methylation</strong>, and <strong>POLR2A ChIP-seq</strong>—and
+        trust experimental data when it contradicts memorized textbook biology?
+      </p>
+      <div class="meta-row" id="meta-row"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Leaderboard</h2>
+      <p class="caption">
+        Zero-tool, no-internet evaluation across 85 real ENCODE GRCh38 tasks (5 Tier-1 human cell lines: K562, HepG2, GM12878, IMR-90, HeLa-S3).
+        Every task is graded deterministically by exact match on held-out experimental ground truth.
+      </p>
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Model</th>
+              <th class="num">Overall</th>
+              <th class="num">Hard Avg</th>
+              <th class="num">Control<br><small>Named RNA</small></th>
+              <th class="num">Conflict<br><small>Swapped RNA</small></th>
+              <th class="num">Hard RNA<br><small>Anonymized</small></th>
+              <th class="num">Hard WGBS<br><small>Methylation</small></th>
+              <th class="num">Hard POLR2A<br><small>Pol II ChIP</small></th>
+              <th class="num">Parsed</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Track Breakdown</h2>
+      <div id="track-bars" class="bars-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Task Explorer</h2>
+        <div class="filters">
+          <label for="track-filter">Track:</label>
+          <select id="track-filter">
+            <option value="all">All tracks</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tasks-table">
+          <thead>
+            <tr id="tasks-head">
+              <th>Task ID</th>
+              <th>Track</th>
+              <th>Held-Out Assay</th>
+              <th>Locus</th>
+              <th>Ground Truth</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card methodology">
+      <h2>Methodology</h2>
+      <div class="method-grid">
+        <div>
+          <h3>1. Provenance-Tracked ENCODE Matrix</h3>
+          <p>
+            50 whole-cell, untreated, released GRCh38 ENCODE experiments (10 assays × 5 cell lines) streamed via
+            <code>pybbi</code> across 196 Ensembl-resolved protein-coding genes. Inputs are H3K4me3, H3K27ac, H3K27me3,
+            H3K4me1, H3K36me3, and DNase-seq (both raw signal and within-cell-line percentile rank).
+          </p>
+        </div>
+        <div>
+          <h3>2. Control vs. Conflict Pairs</h3>
+          <p>
+            17 classic lineage marker genes (e.g., <em>ALB</em>, <em>HBG2</em>, <em>CD19</em>, <em>COL1A1</em>, <em>KRT8</em>)
+            paired with counterfactual swaps where the active chromatin profile is moved to a different cell line, isolating
+            data faithfulness vs. memorized gene priors.
+          </p>
+        </div>
+        <div>
+          <h3>3. Hard Multi-Assay Cross-Prediction</h3>
+          <p>
+            51 anonymized real ENCODE loci across three held-out molecular readouts: RNA-seq (single-mark trap loci),
+            WGBS promoter CpG methylation (balanced across 4 pipeline-matched cell lines), and POLR2A ChIP-seq occupancy.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built on the Harbor/Valkyrie benchmark layout · <a href="https://github.com/garrettnlee/encode-bio-bench">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

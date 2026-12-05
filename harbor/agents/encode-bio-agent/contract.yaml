@@ -1,0 +1,3 @@
+name: encode-bio-agent
+description: Single-turn OpenAI-compatible agent for ENCODE-Bio-Bench Harbor tasks
+run_cmd: "python3 /agent/run.py --prompt {problem_statement_path} --model {model} --out /output/response.txt"

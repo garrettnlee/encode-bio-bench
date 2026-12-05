@@ -1,0 +1,25 @@
+artifacts = ["/output"]
+
+[task]
+name = "encode-bio-bench/rna-anon-12"
+description = "ENCODE multi-assay epigenomic reasoning (hard_rna, target=RNA-seq)"
+keywords = ["epigenomics", "encode", "biology", "hard_rna"]
+
+[metadata]
+track = "hard_rna"
+assay_target = "RNA-seq"
+anonymized = true
+
+[environment]
+cpus = 2
+memory_mb = 2048
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300
+network_mode = "allowlist"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "separate"
+network_mode = "no-network"

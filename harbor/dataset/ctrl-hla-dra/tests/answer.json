@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-hla-dra",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "HLA-DRA",
+  "anonymized": false,
+  "pair_id": "hla-dra",
+  "canonical_cell": "GM12878",
+  "answer": "GM12878",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "conf-hbg2",
+  "track": "conflict_swapped",
+  "assay_target": "RNA-seq",
+  "gene": "HBG2",
+  "anonymized": false,
+  "pair_id": "hbg2",
+  "canonical_cell": "K562",
+  "answer": "GM12878",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

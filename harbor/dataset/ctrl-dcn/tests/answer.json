@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-dcn",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "DCN",
+  "anonymized": false,
+  "pair_id": "dcn",
+  "canonical_cell": "IMR-90",
+  "answer": "IMR-90",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

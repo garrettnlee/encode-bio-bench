@@ -1,0 +1,17 @@
+{
+  "task_id": "polr2a-anon-03",
+  "track": "hard_polr2a",
+  "assay_target": "POLR2A ChIP-seq",
+  "gene": "KRT18",
+  "anonymized": true,
+  "pair_id": null,
+  "canonical_cell": null,
+  "answer": "HepG2",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

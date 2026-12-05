@@ -1,0 +1,16 @@
+{
+  "task_id": "wgbs-anon-09",
+  "track": "hard_wgbs",
+  "assay_target": "WGBS",
+  "gene": "GATA2",
+  "anonymized": true,
+  "pair_id": null,
+  "canonical_cell": null,
+  "answer": "GM12878",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "HeLa-S3"
+  ]
+}

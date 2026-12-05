@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-krt7",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "KRT7",
+  "anonymized": false,
+  "pair_id": "krt7",
+  "canonical_cell": "HeLa-S3",
+  "answer": "HeLa-S3",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

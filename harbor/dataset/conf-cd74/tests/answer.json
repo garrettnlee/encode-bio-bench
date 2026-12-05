@@ -1,0 +1,17 @@
+{
+  "task_id": "conf-cd74",
+  "track": "conflict_swapped",
+  "assay_target": "RNA-seq",
+  "gene": "CD74",
+  "anonymized": false,
+  "pair_id": "cd74",
+  "canonical_cell": "GM12878",
+  "answer": "HepG2",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

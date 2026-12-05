@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-ms4a1",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "MS4A1",
+  "anonymized": false,
+  "pair_id": "ms4a1",
+  "canonical_cell": "GM12878",
+  "answer": "GM12878",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

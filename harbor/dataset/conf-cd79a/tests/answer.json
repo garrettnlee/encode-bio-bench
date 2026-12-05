@@ -1,0 +1,17 @@
+{
+  "task_id": "conf-cd79a",
+  "track": "conflict_swapped",
+  "assay_target": "RNA-seq",
+  "gene": "CD79A",
+  "anonymized": false,
+  "pair_id": "cd79a",
+  "canonical_cell": "GM12878",
+  "answer": "HepG2",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

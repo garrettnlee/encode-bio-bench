@@ -1,0 +1,17 @@
+{
+  "task_id": "conf-thy1",
+  "track": "conflict_swapped",
+  "assay_target": "RNA-seq",
+  "gene": "THY1",
+  "anonymized": false,
+  "pair_id": "thy1",
+  "canonical_cell": "IMR-90",
+  "answer": "HeLa-S3",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

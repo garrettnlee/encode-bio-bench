@@ -1,0 +1,17 @@
+{
+  "task_id": "rna-anon-05",
+  "track": "hard_rna",
+  "assay_target": "RNA-seq",
+  "gene": "HK2",
+  "anonymized": true,
+  "pair_id": null,
+  "canonical_cell": null,
+  "answer": "HeLa-S3",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

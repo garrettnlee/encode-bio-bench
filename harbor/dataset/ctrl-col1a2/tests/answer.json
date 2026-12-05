@@ -1,0 +1,17 @@
+{
+  "task_id": "ctrl-col1a2",
+  "track": "conflict_control",
+  "assay_target": "RNA-seq",
+  "gene": "COL1A2",
+  "anonymized": false,
+  "pair_id": "col1a2",
+  "canonical_cell": "IMR-90",
+  "answer": "IMR-90",
+  "valid_choices": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ]
+}

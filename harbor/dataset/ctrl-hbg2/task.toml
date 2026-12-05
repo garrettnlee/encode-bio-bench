@@ -1,0 +1,25 @@
+artifacts = ["/output"]
+
+[task]
+name = "encode-bio-bench/ctrl-hbg2"
+description = "ENCODE multi-assay epigenomic reasoning (conflict_control, target=RNA-seq)"
+keywords = ["epigenomics", "encode", "biology", "conflict_control"]
+
+[metadata]
+track = "conflict_control"
+assay_target = "RNA-seq"
+anonymized = false
+
+[environment]
+cpus = 2
+memory_mb = 2048
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300
+network_mode = "allowlist"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "separate"
+network_mode = "no-network"

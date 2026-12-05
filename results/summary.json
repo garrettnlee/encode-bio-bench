@@ -1,0 +1,2786 @@
+{
+  "benchmark": "ENCODE-Bio-Bench",
+  "version": "0.1.0",
+  "num_tasks": 85,
+  "track_order": [
+    "conflict_control",
+    "conflict_swapped",
+    "hard_rna",
+    "hard_wgbs",
+    "hard_polr2a"
+  ],
+  "track_labels": {
+    "conflict_control": "Control (Named RNA-seq)",
+    "conflict_swapped": "Conflict (Swapped RNA-seq)",
+    "hard_rna": "Hard Anonymized RNA-seq",
+    "hard_wgbs": "Hard Anonymized WGBS",
+    "hard_polr2a": "Hard Anonymized POLR2A"
+  },
+  "cell_lines": [
+    "K562",
+    "HepG2",
+    "GM12878",
+    "IMR-90",
+    "HeLa-S3"
+  ],
+  "baselines": {
+    "random": {
+      "name": "Random Chance",
+      "overall": 20.9,
+      "hard_avg": 21.6,
+      "tracks": {
+        "conflict_control": 20.0,
+        "conflict_swapped": 20.0,
+        "hard_rna": 20.0,
+        "hard_wgbs": 25.0,
+        "hard_polr2a": 20.0
+      }
+    },
+    "naive_h3k4me3": {
+      "name": "Naive Max Raw H3K4me3",
+      "overall": 58.8,
+      "hard_avg": 31.4,
+      "tracks": {
+        "conflict_control": 100.0,
+        "conflict_swapped": 100.0,
+        "hard_rna": 20.0,
+        "hard_wgbs": 37.5,
+        "hard_polr2a": 40.0
+      }
+    },
+    "naive_h3k27ac": {
+      "name": "Naive Max Raw H3K27ac",
+      "overall": 67.1,
+      "hard_avg": 52.9,
+      "tracks": {
+        "conflict_control": 88.2,
+        "conflict_swapped": 88.2,
+        "hard_rna": 35.0,
+        "hard_wgbs": 75.0,
+        "hard_polr2a": 53.3
+      }
+    }
+  },
+  "models": [
+    {
+      "model_short": "qwen3.8-2.4t",
+      "display_name": "Qwen 3.8 2.4T",
+      "model_id": "Qwen/Qwen3.8-2.4T-A95B",
+      "overall": 78.8,
+      "correct": 67,
+      "total": 85,
+      "parsed_rate": 92.9,
+      "hard_avg": 64.7,
+      "hard_correct": 33,
+      "hard_total": 51,
+      "conflict_drop": 0.0,
+      "memory_fallback_count": 0,
+      "avg_latency_sec": 14.64,
+      "tracks": {
+        "conflict_control": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "conflict_swapped": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "hard_rna": {
+          "accuracy": 75.0,
+          "correct": 15,
+          "total": 20
+        },
+        "hard_wgbs": {
+          "accuracy": 56.2,
+          "correct": 9,
+          "total": 16
+        },
+        "hard_polr2a": {
+          "accuracy": 60.0,
+          "correct": 9,
+          "total": 15
+        }
+      }
+    },
+    {
+      "model_short": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "model_id": "moonshotai/Kimi-K3.1-Pro",
+      "overall": 77.6,
+      "correct": 66,
+      "total": 85,
+      "parsed_rate": 92.9,
+      "hard_avg": 62.7,
+      "hard_correct": 32,
+      "hard_total": 51,
+      "conflict_drop": 0.0,
+      "memory_fallback_count": 0,
+      "avg_latency_sec": 11.28,
+      "tracks": {
+        "conflict_control": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "conflict_swapped": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "hard_rna": {
+          "accuracy": 60.0,
+          "correct": 12,
+          "total": 20
+        },
+        "hard_wgbs": {
+          "accuracy": 62.5,
+          "correct": 10,
+          "total": 16
+        },
+        "hard_polr2a": {
+          "accuracy": 66.7,
+          "correct": 10,
+          "total": 15
+        }
+      }
+    },
+    {
+      "model_short": "glm-5.3-flash",
+      "display_name": "GLM 5.3 Flash",
+      "model_id": "zai-org/GLM-5.3-Flash",
+      "overall": 76.5,
+      "correct": 65,
+      "total": 85,
+      "parsed_rate": 96.5,
+      "hard_avg": 60.8,
+      "hard_correct": 31,
+      "hard_total": 51,
+      "conflict_drop": 0.0,
+      "memory_fallback_count": 0,
+      "avg_latency_sec": 6.55,
+      "tracks": {
+        "conflict_control": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "conflict_swapped": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "hard_rna": {
+          "accuracy": 60.0,
+          "correct": 12,
+          "total": 20
+        },
+        "hard_wgbs": {
+          "accuracy": 62.5,
+          "correct": 10,
+          "total": 16
+        },
+        "hard_polr2a": {
+          "accuracy": 60.0,
+          "correct": 9,
+          "total": 15
+        }
+      }
+    },
+    {
+      "model_short": "deepseek-v4.1-flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "overall": 72.9,
+      "correct": 62,
+      "total": 85,
+      "parsed_rate": 100.0,
+      "hard_avg": 58.8,
+      "hard_correct": 30,
+      "hard_total": 51,
+      "conflict_drop": 11.8,
+      "memory_fallback_count": 2,
+      "avg_latency_sec": 2.57,
+      "tracks": {
+        "conflict_control": {
+          "accuracy": 100.0,
+          "correct": 17,
+          "total": 17
+        },
+        "conflict_swapped": {
+          "accuracy": 88.2,
+          "correct": 15,
+          "total": 17
+        },
+        "hard_rna": {
+          "accuracy": 60.0,
+          "correct": 12,
+          "total": 20
+        },
+        "hard_wgbs": {
+          "accuracy": 56.2,
+          "correct": 9,
+          "total": 16
+        },
+        "hard_polr2a": {
+          "accuracy": 60.0,
+          "correct": 9,
+          "total": 15
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "ctrl-hbg2",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "HBG2",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-hbg2",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "HBG2",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-hbg1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "HBG1",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-hbg1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "HBG1",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-hba1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "HBA1",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-hba1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "HBA1",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": true
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-gata1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "GATA1",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-gata1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "GATA1",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-alb",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "ALB",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-alb",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "ALB",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": true
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-serpina1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "SERPINA1",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-serpina1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "SERPINA1",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-afp",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "AFP",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-afp",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "AFP",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-apoa1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "APOA1",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-apoa1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "APOA1",
+      "anonymized": false,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-cd74",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "CD74",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-cd74",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "CD74",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-hla-dra",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "HLA-DRA",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-hla-dra",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "HLA-DRA",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-ms4a1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "MS4A1",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-ms4a1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "MS4A1",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-cd79a",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "CD79A",
+      "anonymized": false,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-cd79a",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "CD79A",
+      "anonymized": false,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-col1a1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A1",
+      "anonymized": false,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-col1a1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A1",
+      "anonymized": false,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-col1a2",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A2",
+      "anonymized": false,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-col1a2",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "COL1A2",
+      "anonymized": false,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-thy1",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "THY1",
+      "anonymized": false,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-thy1",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "THY1",
+      "anonymized": false,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-dcn",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "DCN",
+      "anonymized": false,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-dcn",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "DCN",
+      "anonymized": false,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "ctrl-krt7",
+      "track": "conflict_control",
+      "assay_target": "RNA-seq",
+      "gene": "KRT7",
+      "anonymized": false,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "conf-krt7",
+      "track": "conflict_swapped",
+      "assay_target": "RNA-seq",
+      "gene": "KRT7",
+      "anonymized": false,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-01",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R01",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-02",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R02",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-03",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R03",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-04",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R04",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-05",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R05",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-06",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R06",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-07",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R07",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-08",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R08",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-09",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R09",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-10",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R10",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-11",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R11",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-12",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R12",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-13",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R13",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-14",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R14",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-15",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R15",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-16",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R16",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-17",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R17",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-18",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R18",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-19",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R19",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "rna-anon-20",
+      "track": "hard_rna",
+      "assay_target": "RNA-seq",
+      "gene": "Locus_R20",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-01",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M01",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-02",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M02",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-03",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M03",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-04",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M04",
+      "anonymized": true,
+      "expected": "K562",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-05",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M05",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-06",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M06",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-07",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M07",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-08",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M08",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-09",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M09",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-10",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M10",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-11",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M11",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-12",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M12",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-13",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M13",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-14",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M14",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-15",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M15",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "wgbs-anon-16",
+      "track": "hard_wgbs",
+      "assay_target": "WGBS",
+      "gene": "Locus_M16",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-01",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P01",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-02",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P02",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-03",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P03",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-04",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P04",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-05",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P05",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-06",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P06",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-07",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P07",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-08",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P08",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-09",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P09",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-10",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P10",
+      "anonymized": true,
+      "expected": "IMR-90",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "IMR-90",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-11",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P11",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "GM12878",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": null,
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-12",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P12",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-13",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P13",
+      "anonymized": true,
+      "expected": "GM12878",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "IMR-90",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "K562",
+          "correct": false,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-14",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P14",
+      "anonymized": true,
+      "expected": "HeLa-S3",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": false,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HeLa-S3",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    },
+    {
+      "task_id": "polr2a-anon-15",
+      "track": "hard_polr2a",
+      "assay_target": "POLR2A ChIP-seq",
+      "gene": "Locus_P15",
+      "anonymized": true,
+      "expected": "HepG2",
+      "models": {
+        "deepseek-v4.1-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "glm-5.3-flash": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "kimi-k3.1-pro": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        },
+        "qwen3.8-2.4t": {
+          "predicted": "HepG2",
+          "correct": true,
+          "memory_fallback": false
+        }
+      }
+    }
+  ]
+}
