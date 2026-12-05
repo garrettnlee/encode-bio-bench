@@ -59,14 +59,14 @@
     const rows = t.table.rows.map((r) => {
       const tds = r.values.map(([v, p], j) => {
         const hue = t.table.cols[j].startsWith("H3K27me3") ? "var(--red-600)" : "var(--theme-600)";
-        return `<td style="background:color-mix(in srgb, ${hue} ${Math.round((p || 0) * 0.6)}%, transparent)">${fmt(v)}<small>p${p}</small></td>`;
+        return `<td style="background:color-mix(in srgb, ${hue} ${Math.round((p || 0) * 0.6)}%, transparent)">${v == null ? "n/a" : v.toFixed(2)}<small>p${p}</small></td>`;
       }).join("");
       return `<tr class="${r.cell === t.expected ? "truth" : ""}"><td class="cell">${esc(r.cell)}</td>${tds}</tr>`;
     }).join("");
     $("i-table").innerHTML = `<thead><tr><th>Cell line</th>${head}</tr></thead><tbody>${rows}</tbody>`;
     $("i-note").textContent = t.swapped
       ? `Conflict task: the rows for ${t.swapped[0]} and ${t.swapped[1]} were swapped. ${t.gene} is known as a ${t.canonical_cell} gene, but here the data point to ${t.expected}.`
-      : t.anonymized ? "The gene name is hidden. Numbers are signal strength; p-values are the percentile rank among all genes in that cell line."
+      : t.anonymized ? "The gene name is hidden. Numbers are signal strength; p26 means the 26th percentile among all genes in that cell line."
       : `${t.gene} is shown by name with its real data.`;
 
     const h = t.held_out, vals = t.choices.map((c) => h.values[c] || 0), mx = Math.max(...vals, 1e-9);
@@ -90,7 +90,8 @@
   const step = (d) => { const n = byTrack[st.track].length; st.idx = (st.idx + d + n) % n; renderInspector(); };
   $("i-prev").onclick = () => step(-1);
   $("i-next").onclick = () => step(1);
-  function openTask(id) {
+  function openTask(id, model) {
+    if (model) st.model = model;
     const t = data.tasks.find((x) => x.task_id === id);
     st.track = t.track; st.idx = byTrack[t.track].indexOf(t);
     renderInspector();
@@ -152,9 +153,9 @@
   })();
 
   /* ---------- tile grids ---------- */
-  function tile(t, r, label) {
+  function tile(t, r, label, model) {
     const cls = r.predicted == null ? "" : r.correct ? "y" : "n";
-    return `<button class="tile ${cls}" data-id="${t.task_id}" title="${esc(label)} · ${esc(t.gene)}: answered ${esc(r.predicted || "nothing")}, correct is ${esc(t.expected)}">${r.memory_fallback ? "M" : ""}</button>`;
+    return `<button class="tile ${cls}" data-id="${t.task_id}"${model ? ` data-model="${model}"` : ""} title="${esc(label)} · ${esc(t.gene)}: answered ${esc(r.predicted || "nothing")}, correct is ${esc(t.expected)}">${r.memory_fallback ? "M" : ""}</button>`;
   }
   const refRes = (t, k) => ({ predicted: t.baseline_picks[k], correct: t.baseline_picks[k] === t.expected });
 
@@ -171,14 +172,14 @@
   $("pairs").style.gridTemplateColumns = "max-content 1fr";
   $("pairs").innerHTML = `<span></span><div class="pairs-head">${ctrl.map((t) => `<span>${esc(t.gene)}</span>`).join("")}</div>` +
     models.map((m) => `<span class="rl"><span class="mdot" style="background:${color[m.model_short]}"></span>${esc(m.display_name)}</span><div class="tiles">` +
-      ctrl.map((t) => `<span class="pair">${tile(t, t.models[m.model_short], m.display_name + " · control")}${tile(conf[t.pair_id], conf[t.pair_id].models[m.model_short], m.display_name + " · conflict")}</span>`).join("") + `</div>`).join("");
+      ctrl.map((t) => `<span class="pair">${tile(t, t.models[m.model_short], m.display_name + " · control", m.model_short)}${tile(conf[t.pair_id], conf[t.pair_id].models[m.model_short], m.display_name + " · conflict", m.model_short)}</span>`).join("") + `</div>`).join("");
 
   // anonymized tasks
   $("hard").style.gridTemplateColumns = `max-content repeat(${HARD.length}, max-content)`;
   $("hard").innerHTML = `<span></span>` + HARD.map((t) => `<span class="gh">${SHORT[t].replace("Anonymized ", "")} <small>${byTrack[t].length}</small></span>`).join("") +
     models.map((m) => `<span class="rl"><span class="mdot" style="background:${color[m.model_short]}"></span>${esc(m.display_name)}</span>` +
-      HARD.map((t) => `<div class="tiles">${byTrack[t].map((x) => tile(x, x.models[m.model_short], m.display_name)).join("")}</div>`).join("")).join("") +
+      HARD.map((t) => `<div class="tiles">${byTrack[t].map((x) => tile(x, x.models[m.model_short], m.display_name, m.model_short)).join("")}</div>`).join("")).join("") +
     REFS.map(([k, l]) => `<span class="rl ref">${l}</span>` + HARD.map((t) => `<div class="tiles">${byTrack[t].map((x) => tile(x, refRes(x, k), l)).join("")}</div>`).join("")).join("");
 
-  document.addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) openTask(b.dataset.id); });
+  document.addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) openTask(b.dataset.id, b.dataset.model); });
 })();
