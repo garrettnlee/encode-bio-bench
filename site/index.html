@@ -1,120 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ENCODE-Bio-Bench — Multi-Assay Epigenomic Reasoning Benchmark</title>
-  <link rel="stylesheet" href="assets/site.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENCODE-Bio-Bench</title>
+<meta name="description" content="Can language models read real ENCODE chromatin data and predict a held-out experiment? 85 tasks, graded by exact match against RNA-seq, WGBS and POLR2A ChIP-seq.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <div class="badge">GRCh38 · ENCODE Multi-Assay · Deterministic Harbor/Valkyrie Evals</div>
-      <h1>ENCODE-Bio-Bench</h1>
-      <p class="subtitle">
-        Can frontier LLMs interpret real multi-mark epigenomic profiles to infer held-out
-        <strong>RNA-seq</strong>, <strong>WGBS DNA methylation</strong>, and <strong>POLR2A ChIP-seq</strong>—and
-        trust experimental data when it contradicts memorized textbook biology?
-      </p>
-      <div class="meta-row" id="meta-row"></div>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#top">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="4" fill="var(--theme)"/><rect x="5" y="11" width="3" height="6" fill="#d0e7d6"/><rect x="9.5" y="5" width="3" height="12" fill="#fff"/><rect x="14" y="9" width="3" height="8" fill="#94c7a2"/></svg>
+    ENCODE-Bio-Bench</a>
+  <div class="links">
+    <a href="#inspect">Inspect a task</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#tracks">By track</a>
+    <a href="#memory">Data vs. memory</a>
+    <a href="#grid">All tasks</a>
+    <a href="#method">Methodology</a>
+    <a href="https://github.com/garrettnlee/encode-bio-bench">GitHub</a>
+  </div>
+</div></nav>
+<div class="frame" aria-hidden="true"></div>
+
+<main class="page" id="top">
+<header class="hero col">
+  <div class="crumb">Benchmark · Epigenomics · v0.1</div>
+  <h1>Can models read chromatin data and predict what the cell does?</h1>
+  <p class="lede" id="lede"></p>
+  <div class="btns">
+    <a class="btn" href="https://github.com/garrettnlee/encode-bio-bench">Code and data</a>
+    <a class="btn" href="https://github.com/garrettnlee/encode-bio-bench/tree/main/harbor/dataset">Task folders</a>
+    <a class="btn" href="https://www.encodeproject.org/">ENCODE</a>
+  </div>
+</header>
+
+<section class="sec col" id="inspect">
+  <h2>Inspect a task</h2>
+  <p>Each task shows a model six chromatin measurements for one gene in several human cell lines. The model must name the cell line that a separate experiment, which it never sees, measured as highest (or lowest, for DNA methylation).</p>
+</section>
+<section class="card">
+  <div class="toolbar">
+    <div class="seg" id="i-track"></div>
+    <label class="chip"><span class="k">Task</span><select id="i-task"></select></label>
+    <div class="right"><div class="seg"><button id="i-prev" aria-label="Previous task">Prev</button><button id="i-next" aria-label="Next task">Next</button></div></div>
+  </div>
+  <div class="legend-row">
+    <span class="k">Shade = rank within the cell line</span>
+    <span><i class="sw" style="background:var(--theme-600)"></i>Mark of active chromatin</span>
+    <span><i class="sw" style="background:var(--red-600)"></i>Repressive mark (H3K27me3)</span>
+    <span><i class="sw ring"></i>Correct cell line</span>
+  </div>
+  <div class="inspect">
+    <div class="i-left">
+      <div class="cap muted">What the model sees</div>
+      <p class="i-q" id="i-q"></p>
+      <div class="scroll"><table class="heat" id="i-table"></table></div>
+      <p class="note" id="i-note"></p>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="card">
-      <h2>Leaderboard</h2>
-      <p class="caption">
-        Zero-tool, no-internet evaluation across 85 real ENCODE GRCh38 tasks (5 Tier-1 human cell lines: K562, HepG2, GM12878, IMR-90, HeLa-S3).
-        Every task is graded deterministically by exact match on held-out experimental ground truth.
-      </p>
-      <div class="table-wrap">
-        <table id="leaderboard-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Model</th>
-              <th class="num">Overall</th>
-              <th class="num">Hard Avg</th>
-              <th class="num">Control<br><small>Named RNA</small></th>
-              <th class="num">Conflict<br><small>Swapped RNA</small></th>
-              <th class="num">Hard RNA<br><small>Anonymized</small></th>
-              <th class="num">Hard WGBS<br><small>Methylation</small></th>
-              <th class="num">Hard POLR2A<br><small>Pol II ChIP</small></th>
-              <th class="num">Parsed</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboard-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Track Breakdown</h2>
-      <div id="track-bars" class="bars-grid"></div>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <h2>Task Explorer</h2>
-        <div class="filters">
-          <label for="track-filter">Track:</label>
-          <select id="track-filter">
-            <option value="all">All tracks</option>
-          </select>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table id="tasks-table">
-          <thead>
-            <tr id="tasks-head">
-              <th>Task ID</th>
-              <th>Track</th>
-              <th>Held-Out Assay</th>
-              <th>Locus</th>
-              <th>Ground Truth</th>
-            </tr>
-          </thead>
-          <tbody id="tasks-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card methodology">
-      <h2>Methodology</h2>
-      <div class="method-grid">
-        <div>
-          <h3>1. Provenance-Tracked ENCODE Matrix</h3>
-          <p>
-            50 whole-cell, untreated, released GRCh38 ENCODE experiments (10 assays × 5 cell lines) streamed via
-            <code>pybbi</code> across 196 Ensembl-resolved protein-coding genes. Inputs are H3K4me3, H3K27ac, H3K27me3,
-            H3K4me1, H3K36me3, and DNase-seq (both raw signal and within-cell-line percentile rank).
-          </p>
-        </div>
-        <div>
-          <h3>2. Control vs. Conflict Pairs</h3>
-          <p>
-            17 classic lineage marker genes (e.g., <em>ALB</em>, <em>HBG2</em>, <em>CD19</em>, <em>COL1A1</em>, <em>KRT8</em>)
-            paired with counterfactual swaps where the active chromatin profile is moved to a different cell line, isolating
-            data faithfulness vs. memorized gene priors.
-          </p>
-        </div>
-        <div>
-          <h3>3. Hard Multi-Assay Cross-Prediction</h3>
-          <p>
-            51 anonymized real ENCODE loci across three held-out molecular readouts: RNA-seq (single-mark trap loci),
-            WGBS promoter CpG methylation (balanced across 4 pipeline-matched cell lines), and POLR2A ChIP-seq occupancy.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      Built on the Harbor/Valkyrie benchmark layout · <a href="https://github.com/garrettnlee/encode-bio-bench">GitHub Repository</a>
+    <div class="i-right">
+      <div class="cap muted" id="i-held-label"></div>
+      <div id="i-held"></div>
+      <div class="cap muted" style="margin-top:22px">Answers</div>
+      <div id="i-answers"></div>
     </div>
-  </footer>
+  </div>
+  <div class="toolbar" style="border-top:1px solid var(--line)">
+    <span class="cap muted">Model's written answer</span>
+    <div class="seg" id="i-model"></div>
+  </div>
+  <pre class="response" id="i-response"></pre>
+</section>
 
-  <script src="assets/app.js"></script>
+<section class="sec col" id="leaderboard">
+  <h2>Leaderboard</h2>
+  <ul class="defs">
+    <li><b>Overall</b>: share of all 85 tasks answered with the correct cell line.</li>
+    <li><b>Anonymized</b>: the 51 tasks where the gene name is hidden, so the answer has to come from the numbers.</li>
+    <li><b>Control</b> and <b>Conflict</b>: 17 well-known marker genes shown by name, first with their real data, then with the data of two cell lines swapped.</li>
+    <li><b>Followed memory</b>: conflict tasks where the model named the cell line the gene is famous for instead of the one the data pointed to.</li>
+    <li>Rows in grey are reference rules, not models.</li>
+  </ul>
+</section>
+<section class="card"><div class="scroll" id="lb"></div>
+  <div class="card-f">One run per model at temperature 0. Ranges in the next chart show how uncertain each number is.</div>
+</section>
+
+<section class="sec col" id="tracks">
+  <h2>Accuracy by track</h2>
+  <p id="tracks-p"></p>
+</section>
+<section class="card">
+  <div class="legend-row" id="tracks-legend"></div>
+  <div class="plot" id="tracks-chart" tabindex="0" role="group" aria-label="Accuracy by track chart"></div>
+  <div class="card-f">Dots are accuracy; lines are 95% Wilson intervals. With 15 to 20 tasks per track, one task moves a score by 5 to 7 points.</div>
+</section>
+
+<section class="sec col" id="memory">
+  <h2>Does the model follow the data or the gene's reputation?</h2>
+  <p id="memory-p"></p>
+</section>
+<section class="card">
+  <div class="legend-row">
+    <span class="k">Each gene: control | conflict</span>
+    <span><i class="sw" style="background:var(--ok)"></i>Correct</span>
+    <span><i class="sw" style="background:var(--bad)"></i>Wrong</span>
+    <span><i class="sw mem">M</i>Wrong, named the cell line the gene is known for</span>
+  </div>
+  <div class="scroll"><div class="gridwrap" id="pairs"></div></div>
+  <div class="card-f">Click a tile to open that task above.</div>
+</section>
+
+<section class="sec col" id="grid">
+  <h2>Every anonymized task</h2>
+  <p>One column per task, one row per model or reference rule. Columns where the whole row group is red are tasks nobody solved.</p>
+</section>
+<section class="card">
+  <div class="legend-row">
+    <span><i class="sw" style="background:var(--ok)"></i>Correct</span>
+    <span><i class="sw" style="background:var(--bad)"></i>Wrong</span>
+    <span><i class="sw" style="background:var(--pending)"></i>No parsable answer</span>
+  </div>
+  <div class="scroll"><div class="gridwrap" id="hard"></div></div>
+  <div class="card-f">Click a tile to open that task above.</div>
+</section>
+
+<section class="prose" id="method"><div class="col">
+  <h2>Methodology</h2>
+  <p>The data are 50 released ENCODE experiments on the GRCh38 assembly: ten assays in each of five cell lines (K562, HepG2, GM12878, IMR-90, HeLa-S3), measured at 196 protein-coding genes. Six assays are inputs: H3K4me3, H3K27ac and H3K27me3 and DNase-seq at the promoter, H3K4me1 in the flanks, and H3K36me3 over the gene body. Each value is shown with its percentile rank within the same cell line.</p>
+  <p>Three assays are held out as answer keys: RNA-seq (which cell line expresses the gene most), whole-genome bisulfite sequencing (which promoter is least methylated; four cell lines, because IMR-90 has no matched data here) and POLR2A ChIP-seq (which promoter has the most RNA polymerase II).</p>
+  <h3>Tracks</h3>
+  <p><b>Control</b> names a marker gene and shows its real profile. <b>Conflict</b> names the same gene but swaps the profiles of two cell lines, so the data and textbook knowledge disagree and the data decide the answer. The three <b>anonymized</b> tracks replace the gene with a label such as Locus_R07 and keep only loci where the held-out answer is clear and simple one-mark rules are unreliable.</p>
+  <h3>Grading</h3>
+  <p>The model's reply must end with a line <code>ANSWER: &lt;cell line&gt;</code>. A script compares it with the held-out cell line: 1 if it matches, 0 otherwise. No model judges another model.</p>
+  <h3>How the runs were made</h3>
+  <p>Each model received the task text in a single request with no tools, so it could not browse or run code. Settings: temperature 0, up to 4,096 output tokens, one run per task.</p>
+  <h3>Limits of this version</h3>
+  <ul>
+    <li>The scores come from direct requests to the models. The task folders are packaged for Valkyrie sandboxes but have not been run there yet.</li>
+    <li>Tracks hold 15 to 20 tasks and each was run once, so differences of a few points between models are within noise.</li>
+    <li>Control and conflict are close to solved, so the memory result rests on a small number of errors.</li>
+    <li>Each answer key comes from one ENCODE experiment per cell line and assay; agreement between replicates was not required.</li>
+  </ul>
+</div></section>
+
+<footer class="foot col">
+  <span>ENCODE-Bio-Bench · data from the <a href="https://www.encodeproject.org/">ENCODE Project</a></span>
+  <span><a href="https://github.com/garrettnlee/encode-bio-bench">github.com/garrettnlee/encode-bio-bench</a></span>
+</footer>
+</main>
+<script src="assets/app.js"></script>
 </body>
 </html>
