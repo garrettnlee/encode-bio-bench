@@ -8,6 +8,7 @@ naive H3K27ac, and uniform random chance) so LLM scores can be contextualized cl
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List
@@ -44,6 +45,7 @@ def compute_baselines(tasks: List[Dict[str, Any]], matrix: Dict[str, Any]) -> Di
     rand_by_track: Dict[str, List[float]] = defaultdict(list)
     k4_by_track: Dict[str, List[float]] = defaultdict(list)
     k27_by_track: Dict[str, List[float]] = defaultdict(list)
+    picks: Dict[str, Dict[str, str]] = {}
 
     for t in tasks:
         tr = t["track"]
@@ -59,6 +61,7 @@ def compute_baselines(tasks: List[Dict[str, Any]], matrix: Dict[str, Any]) -> Di
 
         k4_pick = max(choices, key=lambda c: sigs[c]["H3K4me3"] or 0.0)
         k27_pick = max(choices, key=lambda c: sigs[c]["H3K27ac"] or 0.0)
+        picks[t["task_id"]] = {"naive_h3k4me3": k4_pick, "naive_h3k27ac": k27_pick}
         k4_by_track[tr].append(1.0 if k4_pick == t["answer"] else 0.0)
         k27_by_track[tr].append(1.0 if k27_pick == t["answer"] else 0.0)
 
@@ -74,10 +77,52 @@ def compute_baselines(tasks: List[Dict[str, Any]], matrix: Dict[str, Any]) -> Di
         }
 
     return {
+        "picks": picks,
         "random": summarize(rand_by_track, "Random Chance"),
         "naive_h3k4me3": summarize(k4_by_track, "Naive Max Raw H3K4me3"),
         "naive_h3k27ac": summarize(k27_by_track, "Naive Max Raw H3K27ac"),
     }
+
+
+HELD_OUT = {
+    "RNA-seq": ("RNA_TPM", "RNA-seq, TPM", "highest"),
+    "WGBS": ("WGBS_pct", "WGBS, promoter CpG methylation %", "lowest"),
+    "POLR2A ChIP-seq": ("POLR2A", "POLR2A ChIP-seq, fold change", "highest"),
+}
+
+_CELL_RE = re.compile(r"^(-?[\d.]+) \(p(\d+)\)$")
+
+
+def parse_prompt_table(prompt: str) -> Dict[str, Any]:
+    """Recover the chromatin table shown to the model so the site can draw it."""
+    rows = [ln for ln in prompt.splitlines() if ln.startswith("|")]
+    cols = [c.strip() for c in rows[0].strip("|").split("|")][1:]
+    out = []
+    for ln in rows[2:]:
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        vals = []
+        for c in cells[1:]:
+            m = _CELL_RE.match(c)
+            vals.append([float(m.group(1)), int(m.group(2))] if m else [None, None])
+        out.append({"cell": cells[0], "values": vals})
+    return {"cols": cols, "rows": out}
+
+
+def task_question(prompt: str) -> str:
+    for ln in prompt.splitlines():
+        if ln.startswith("Which cell line") or "which cell line has" in ln:
+            return ln.replace("**", "")
+    return ""
+
+
+def held_out_values(t: Dict[str, Any], genes: Dict[str, Any]) -> Dict[str, Any]:
+    key, label, direction = HELD_OUT[t["assay_target"]]
+    sigs = genes[t["gene"]]["signals"]
+    vals = {c: sigs[c].get(key) for c in t["valid_choices"]}
+    if t["track"] == "conflict_swapped":
+        a, b = t["metadata"]["swapped_from"], t["metadata"]["swapped_to"]
+        vals[a], vals[b] = vals[b], vals[a]
+    return {"label": label, "direction": direction, "values": vals}
 
 
 def summarize_model(verdict_doc: Dict[str, Any]) -> Dict[str, Any]:
@@ -134,6 +179,7 @@ def main() -> None:
     tasks = [json.loads(ln) for ln in (ROOT / "data" / "tasks.jsonl").read_text().splitlines() if ln.strip()]
     matrix = json.loads((ROOT / "data" / "gene_matrix.json").read_text())
     baselines = compute_baselines(tasks, matrix)
+    picks = baselines.pop("picks")
 
     main_dir = ROOT / "results" / "main"
     models = []
@@ -146,6 +192,14 @@ def main() -> None:
             "gene": t["gene"] if not t["anonymized"] else t["metadata"].get("locus_alias", t["task_id"]),
             "anonymized": t["anonymized"],
             "expected": t["answer"],
+            "choices": t["valid_choices"],
+            "pair_id": t.get("pair_id"),
+            "canonical_cell": t.get("canonical_cell"),
+            "swapped": [t["metadata"]["swapped_from"], t["metadata"]["swapped_to"]] if t["track"] == "conflict_swapped" else None,
+            "question": task_question(t["prompt"]),
+            "table": parse_prompt_table(t["prompt"]),
+            "held_out": held_out_values(t, matrix["genes"]),
+            "baseline_picks": picks[t["task_id"]],
             "models": {},
         }
 
@@ -159,6 +213,7 @@ def main() -> None:
                     "predicted": v["predicted"],
                     "correct": v["correct"],
                     "memory_fallback": v.get("memory_fallback", False),
+                    "response": (v.get("response") or "").strip(),
                 }
 
     models.sort(key=lambda m: (-m["overall"], -m["hard_avg"]))
@@ -175,10 +230,15 @@ def main() -> None:
         "tasks": list(per_task_rows.values()),
     }
 
-    (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=2))
     site_data = ROOT / "site" / "data"
     site_data.mkdir(parents=True, exist_ok=True)
-    (site_data / "results.json").write_text(json.dumps(summary, indent=2))
+    (site_data / "results.json").write_text(json.dumps(summary, separators=(",", ":")))
+    for row in summary["tasks"]:
+        for k in ("question", "table", "held_out", "baseline_picks", "choices"):
+            row.pop(k, None)
+        for mv in row["models"].values():
+            mv.pop("response", None)
+    (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=2))
 
     print(f"Wrote results/summary.json and site/data/results.json ({len(models)} models, {len(tasks)} tasks)")
     print("\n=== LEADERBOARD ===")

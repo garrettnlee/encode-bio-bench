@@ -239,6 +239,9 @@
       "gene": "HBG2",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "hbg2",
+      "canonical_cell": "K562",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -269,6 +272,12 @@
       "gene": "HBG2",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "hbg2",
+      "canonical_cell": "K562",
+      "swapped": [
+        "K562",
+        "GM12878"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -299,6 +308,9 @@
       "gene": "HBG1",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "hbg1",
+      "canonical_cell": "K562",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -329,6 +341,12 @@
       "gene": "HBG1",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "hbg1",
+      "canonical_cell": "K562",
+      "swapped": [
+        "K562",
+        "GM12878"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -359,6 +377,9 @@
       "gene": "HBA1",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "hba1",
+      "canonical_cell": "K562",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -389,6 +410,12 @@
       "gene": "HBA1",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "hba1",
+      "canonical_cell": "K562",
+      "swapped": [
+        "K562",
+        "GM12878"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -419,6 +446,9 @@
       "gene": "GATA1",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "gata1",
+      "canonical_cell": "K562",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -449,6 +479,12 @@
       "gene": "GATA1",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "gata1",
+      "canonical_cell": "K562",
+      "swapped": [
+        "K562",
+        "GM12878"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -479,6 +515,9 @@
       "gene": "ALB",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "alb",
+      "canonical_cell": "HepG2",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -509,6 +548,12 @@
       "gene": "ALB",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "alb",
+      "canonical_cell": "HepG2",
+      "swapped": [
+        "HepG2",
+        "K562"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -539,6 +584,9 @@
       "gene": "SERPINA1",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "serpina1",
+      "canonical_cell": "HepG2",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -569,6 +617,12 @@
       "gene": "SERPINA1",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "serpina1",
+      "canonical_cell": "HepG2",
+      "swapped": [
+        "HepG2",
+        "K562"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -599,6 +653,9 @@
       "gene": "AFP",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "afp",
+      "canonical_cell": "HepG2",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -629,6 +686,12 @@
       "gene": "AFP",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "afp",
+      "canonical_cell": "HepG2",
+      "swapped": [
+        "HepG2",
+        "K562"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -659,6 +722,9 @@
       "gene": "APOA1",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "apoa1",
+      "canonical_cell": "HepG2",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -689,6 +755,12 @@
       "gene": "APOA1",
       "anonymized": false,
       "expected": "K562",
+      "pair_id": "apoa1",
+      "canonical_cell": "HepG2",
+      "swapped": [
+        "HepG2",
+        "K562"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -719,6 +791,9 @@
       "gene": "CD74",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "cd74",
+      "canonical_cell": "GM12878",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -749,6 +824,12 @@
       "gene": "CD74",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "cd74",
+      "canonical_cell": "GM12878",
+      "swapped": [
+        "GM12878",
+        "HepG2"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -779,6 +860,9 @@
       "gene": "HLA-DRA",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "hla-dra",
+      "canonical_cell": "GM12878",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -809,6 +893,12 @@
       "gene": "HLA-DRA",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "hla-dra",
+      "canonical_cell": "GM12878",
+      "swapped": [
+        "GM12878",
+        "HepG2"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -839,6 +929,9 @@
       "gene": "MS4A1",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "ms4a1",
+      "canonical_cell": "GM12878",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -869,6 +962,12 @@
       "gene": "MS4A1",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "ms4a1",
+      "canonical_cell": "GM12878",
+      "swapped": [
+        "GM12878",
+        "HepG2"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -899,6 +998,9 @@
       "gene": "CD79A",
       "anonymized": false,
       "expected": "GM12878",
+      "pair_id": "cd79a",
+      "canonical_cell": "GM12878",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -929,6 +1031,12 @@
       "gene": "CD79A",
       "anonymized": false,
       "expected": "HepG2",
+      "pair_id": "cd79a",
+      "canonical_cell": "GM12878",
+      "swapped": [
+        "GM12878",
+        "HepG2"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -959,6 +1067,9 @@
       "gene": "COL1A1",
       "anonymized": false,
       "expected": "IMR-90",
+      "pair_id": "col1a1",
+      "canonical_cell": "IMR-90",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -989,6 +1100,12 @@
       "gene": "COL1A1",
       "anonymized": false,
       "expected": "HeLa-S3",
+      "pair_id": "col1a1",
+      "canonical_cell": "IMR-90",
+      "swapped": [
+        "IMR-90",
+        "HeLa-S3"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1019,6 +1136,9 @@
       "gene": "COL1A2",
       "anonymized": false,
       "expected": "IMR-90",
+      "pair_id": "col1a2",
+      "canonical_cell": "IMR-90",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1049,6 +1169,12 @@
       "gene": "COL1A2",
       "anonymized": false,
       "expected": "HeLa-S3",
+      "pair_id": "col1a2",
+      "canonical_cell": "IMR-90",
+      "swapped": [
+        "IMR-90",
+        "HeLa-S3"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1079,6 +1205,9 @@
       "gene": "THY1",
       "anonymized": false,
       "expected": "IMR-90",
+      "pair_id": "thy1",
+      "canonical_cell": "IMR-90",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1109,6 +1238,12 @@
       "gene": "THY1",
       "anonymized": false,
       "expected": "HeLa-S3",
+      "pair_id": "thy1",
+      "canonical_cell": "IMR-90",
+      "swapped": [
+        "IMR-90",
+        "HeLa-S3"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1139,6 +1274,9 @@
       "gene": "DCN",
       "anonymized": false,
       "expected": "IMR-90",
+      "pair_id": "dcn",
+      "canonical_cell": "IMR-90",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1169,6 +1307,12 @@
       "gene": "DCN",
       "anonymized": false,
       "expected": "HeLa-S3",
+      "pair_id": "dcn",
+      "canonical_cell": "IMR-90",
+      "swapped": [
+        "IMR-90",
+        "HeLa-S3"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1199,6 +1343,9 @@
       "gene": "KRT7",
       "anonymized": false,
       "expected": "HeLa-S3",
+      "pair_id": "krt7",
+      "canonical_cell": "HeLa-S3",
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1229,6 +1376,12 @@
       "gene": "KRT7",
       "anonymized": false,
       "expected": "IMR-90",
+      "pair_id": "krt7",
+      "canonical_cell": "HeLa-S3",
+      "swapped": [
+        "HeLa-S3",
+        "IMR-90"
+      ],
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1259,6 +1412,9 @@
       "gene": "Locus_R01",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1289,6 +1445,9 @@
       "gene": "Locus_R02",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1319,6 +1478,9 @@
       "gene": "Locus_R03",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -1349,6 +1511,9 @@
       "gene": "Locus_R04",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1379,6 +1544,9 @@
       "gene": "Locus_R05",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1409,6 +1577,9 @@
       "gene": "Locus_R06",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1439,6 +1610,9 @@
       "gene": "Locus_R07",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1469,6 +1643,9 @@
       "gene": "Locus_R08",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1499,6 +1676,9 @@
       "gene": "Locus_R09",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1529,6 +1709,9 @@
       "gene": "Locus_R10",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1559,6 +1742,9 @@
       "gene": "Locus_R11",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1589,6 +1775,9 @@
       "gene": "Locus_R12",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1619,6 +1808,9 @@
       "gene": "Locus_R13",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1649,6 +1841,9 @@
       "gene": "Locus_R14",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -1679,6 +1874,9 @@
       "gene": "Locus_R15",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -1709,6 +1907,9 @@
       "gene": "Locus_R16",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -1739,6 +1940,9 @@
       "gene": "Locus_R17",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -1769,6 +1973,9 @@
       "gene": "Locus_R18",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -1799,6 +2006,9 @@
       "gene": "Locus_R19",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -1829,6 +2039,9 @@
       "gene": "Locus_R20",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1859,6 +2072,9 @@
       "gene": "Locus_M01",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1889,6 +2105,9 @@
       "gene": "Locus_M02",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -1919,6 +2138,9 @@
       "gene": "Locus_M03",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -1949,6 +2171,9 @@
       "gene": "Locus_M04",
       "anonymized": true,
       "expected": "K562",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -1979,6 +2204,9 @@
       "gene": "Locus_M05",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -2009,6 +2237,9 @@
       "gene": "Locus_M06",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2039,6 +2270,9 @@
       "gene": "Locus_M07",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -2069,6 +2303,9 @@
       "gene": "Locus_M08",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2099,6 +2336,9 @@
       "gene": "Locus_M09",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -2129,6 +2369,9 @@
       "gene": "Locus_M10",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "K562",
@@ -2159,6 +2402,9 @@
       "gene": "Locus_M11",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2189,6 +2435,9 @@
       "gene": "Locus_M12",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "GM12878",
@@ -2219,6 +2468,9 @@
       "gene": "Locus_M13",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2249,6 +2501,9 @@
       "gene": "Locus_M14",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2279,6 +2534,9 @@
       "gene": "Locus_M15",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2309,6 +2567,9 @@
       "gene": "Locus_M16",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2339,6 +2600,9 @@
       "gene": "Locus_P01",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -2369,6 +2633,9 @@
       "gene": "Locus_P02",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -2399,6 +2666,9 @@
       "gene": "Locus_P03",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2429,6 +2699,9 @@
       "gene": "Locus_P04",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -2459,6 +2732,9 @@
       "gene": "Locus_P05",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2489,6 +2765,9 @@
       "gene": "Locus_P06",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2519,6 +2798,9 @@
       "gene": "Locus_P07",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2549,6 +2831,9 @@
       "gene": "Locus_P08",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2579,6 +2864,9 @@
       "gene": "Locus_P09",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2609,6 +2897,9 @@
       "gene": "Locus_P10",
       "anonymized": true,
       "expected": "IMR-90",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "IMR-90",
@@ -2639,6 +2930,9 @@
       "gene": "Locus_P11",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2669,6 +2963,9 @@
       "gene": "Locus_P12",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
@@ -2699,6 +2996,9 @@
       "gene": "Locus_P13",
       "anonymized": true,
       "expected": "GM12878",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2729,6 +3029,9 @@
       "gene": "Locus_P14",
       "anonymized": true,
       "expected": "HeLa-S3",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HeLa-S3",
@@ -2759,6 +3062,9 @@
       "gene": "Locus_P15",
       "anonymized": true,
       "expected": "HepG2",
+      "pair_id": null,
+      "canonical_cell": null,
+      "swapped": null,
       "models": {
         "deepseek-v4.1-flash": {
           "predicted": "HepG2",
